@@ -23,7 +23,6 @@ Included within this wiki is the documentation and demonstration of system used 
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System)
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation)
-- [New thing](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/New-Thing)
 
 ## Section 2
 
