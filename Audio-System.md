@@ -44,6 +44,6 @@ This section will then link to the audio manager that has been created to play t
 
 Sound docs FROM SEB
 
-[<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects/wiki)
+[<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Oscar Wilkinson and Sebastien LLeywellyn.
