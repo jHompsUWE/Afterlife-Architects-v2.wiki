@@ -184,7 +184,7 @@ With this system in place the sprite can be easily produce in a few lines.
         advisor_window->set_aria_image(aria_images[aria_img_pointers[index]]);
     }
 
-[<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects/wiki)
+[<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 
 ***
 Worked on by Oscar Wilkinson
