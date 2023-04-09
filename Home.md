@@ -30,4 +30,4 @@ Section 2 paragraphs here.
 
 ## Section 3
 
-Section 2 paragraphs here.
+Section 3 paragraphs here.
