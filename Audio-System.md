@@ -31,10 +31,10 @@ The reason the sound class was created is for the game to be able to play the so
 	    }
     }
 
-This section will then link to the audio manager that has been created to play the sound and then use this class to set the different parameters for the audio as the sound will determine different factors when the audio plays.
+This section will then link to the audio manager that has been created to play the sound or music with the appropriate parameter's that have been set.
 
 Sound docs FROM SEB
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
-Worked on by Oscar Wilkinson and Sebastien LLeywellyn.
+Worked on by Oscar Wilkinson and Sebastien LLewellyn.
