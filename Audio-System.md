@@ -29,7 +29,7 @@ The reason the sound class was created is for the game to be able to play the so
 	  m_sfx = std::make_unique<SoundEffect>(_audEngine, wFilename.c_str());
 	  if (m_sfx)
 	    {
-		  m_sfx->Play(m_volume, m_pitch, m_pan);
+		m_sfx->Play(m_volume, m_pitch, m_pan);
 	    }
       }
 
@@ -38,7 +38,7 @@ The reason the sound class was created is for the game to be able to play the so
 
     protected:
 
-	    std::unique_ptr<DirectX::SoundEffect> m_sfx = nullptr;
+	  std::unique_ptr<DirectX::SoundEffect> m_sfx = nullptr;
 
 	  float m_volume = 1.0f;
 	  float m_pitch = 0.0f;
