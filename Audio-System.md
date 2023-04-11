@@ -31,14 +31,14 @@ The reason the sound class was created is for the game to be able to play the so
 	    {
 		  m_sfx->Play(m_volume, m_pitch, m_pan);
 	    }
-    }
+      }
 
-protected:
-	std::unique_ptr<DirectX::SoundEffect> m_sfx = nullptr;
+  protected:
+	  std::unique_ptr<DirectX::SoundEffect> m_sfx = nullptr;
 
-	float m_volume = 1.0f;
-	float m_pitch = 0.0f;
-	float m_pan = 0.0f;
+	  float m_volume = 1.0f;
+	  float m_pitch = 0.0f;
+	  float m_pan = 0.0f;
 
 This section will then link to the audio manager that has been created to play the sound and then use this class to set the different parameters for the audio as the sound will determine different factors when the audio plays.
 
