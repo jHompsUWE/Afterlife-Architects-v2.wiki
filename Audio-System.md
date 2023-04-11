@@ -32,6 +32,7 @@ The reason the sound class was created is for the game to be able to play the so
     }
 
 It will then play the sound from the file and depending on different set variables, it would either repeat the sound/music or play it once.
+
 Sound docs FROM SEB
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
