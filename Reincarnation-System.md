@@ -30,28 +30,28 @@ The karma anchor will use a tick function that will update every few seconds ins
 	  }
     }
 
-StructureKarmaStation::~StructureKarmaStation()
-{
-	// Decreases the number of souls in the station when the structure is destroyed
-	population_manager->IncrementZoneCapacity(plane, zone, -station_capacity);
-}
+    StructureKarmaStation::~StructureKarmaStation()
+    {
+	  // Decreases the number of souls in the station when the structure is destroyed
+	  population_manager->IncrementZoneCapacity(plane, zone, -station_capacity);
+    }
 
-void StructureKarmaStation::TickStructure(GameData* game_data)
-{
-	// Function is called every few seconds
-	// Generates a number of souls that will pass into the station from each zone
-	ZoneType zone = ZoneType(rand() % 7 + 1);
-	switch (plane)
-	{
-	case Heaven:
-		population_manager->IncrementZonePopulation(Heaven, zone, station_capacity);
-		break;
+    void StructureKarmaStation::TickStructure(GameData* game_data)
+    {
+	  // Function is called every few seconds
+	  // Generates a number of souls that will pass into the station from each zone
+	  ZoneType zone = ZoneType(rand() % 7 + 1);
+	  switch (plane)
+	  {
+	  case Heaven:
+		  population_manager->IncrementZonePopulation(Heaven, zone, station_capacity);
+		  break;
 
-	case Hell:
-		population_manager->IncrementZonePopulation(Hell, zone, station_capacity);
-		break;
-	}
-}
+	  case Hell:
+		  population_manager->IncrementZonePopulation(Hell, zone, station_capacity);
+		  break;
+	  }
+    }
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Sebastien Llewellyn
