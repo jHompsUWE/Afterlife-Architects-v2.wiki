@@ -16,7 +16,7 @@ Once any sound was finished playing it would remove the sound instance from the 
 It would shuffle the music array, and would make sure it would not replay the same song at the beginning.
 
 ### Sound Class - Created by Sebastien LLewellyn
-The reason the sound class was created is for the game to be able to play the sounds from the sounds folder. The file will check the name of the sound file and check if it is a wav. Finally, the sound will then use the audio engine that scarle provide to play the sound with the set volume, pitch and pan. This can be changed in the class or manually.
+The reason the sound class was created is for the game to be able to play the sounds/music from the sounds folder. The function will check the name of the sound file and check if it is a wav as this is the only file type that scarle can use for audio. Finally, the sound will then use the audio engine that scarle provides to play the sound with the set volume, pitch and pan. These parameter's can be changed by altering the variables. This section will then link to the created audio manager that will handle how the sounds/music are played.
 
     Sound::Sound(AudioEngine* _audEngine, std::string _filename)
     {
@@ -31,8 +31,7 @@ The reason the sound class was created is for the game to be able to play the so
 	    }
     }
 
-This section will then link to the audio manager that has been created to play the sound or music with the appropriate parameter's that have been set.
-
+It will then play the sound from the file and depending on different set variables, it would either repeat the sound/music or play it once.
 Sound docs FROM SEB
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
