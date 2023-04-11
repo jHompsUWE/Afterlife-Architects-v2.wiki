@@ -33,8 +33,9 @@ The reason the sound class was created is for the game to be able to play the so
 	    }
       }
 
-  protected:
-	  std::unique_ptr<DirectX::SoundEffect> m_sfx = nullptr;
+    protected:
+
+	    std::unique_ptr<DirectX::SoundEffect> m_sfx = nullptr;
 
 	  float m_volume = 1.0f;
 	  float m_pitch = 0.0f;
