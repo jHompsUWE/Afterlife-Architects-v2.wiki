@@ -29,7 +29,9 @@ There are 2 different karma stations that can be placed. These will cost differe
 	  }
     }
 
-This structure cannot be replaced or destroyed as the karma anchor is randomly generated when the game is started. a tick function has been created that will update every few seconds instead of every frame for the event that will happen.
+The tick function will update every few seconds so the number of souls in a random zone will increase every few seconds until the capacity is reached.
+
+The karma anchor works in a similar way as it also uses a tick function but instead the souls will decrease from the zones as they have been reincarnated back to the planet. This will mean the soul amount that is reincarnated will be taken off the population total.
 
     void StructureKarmaAnchor::TickStructure(GameData* game_data)
     {
@@ -48,6 +50,9 @@ This structure cannot be replaced or destroyed as the karma anchor is randomly g
 		  break;
 	  }
     }
+
+This structure cannot be replaced or destroyed as the karma anchor is randomly generated when the game is started. a tick function has been created that will update every few seconds instead of every frame for the event that will happen.
+
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Sebastien Llewellyn
