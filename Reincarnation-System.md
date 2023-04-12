@@ -10,7 +10,6 @@ The system also uses the zone type file to check what zones are nearby when thes
 
 There are 2 different karma stations that can be placed. These will cost different amounts and they will have different capacities for the number of souls that they can hold at one time. Once the structure is destroyed, the capacity of those stations will reset to 0 and the souls in the station will be deleted.
 
-The karma anchor will use a tick function that will update every few seconds instead of every frame. As this structure is randomly generated in the game. It cannot be destroyed or placed.
 
     StructureKarmaStation::~StructureKarmaStation()
     {
@@ -53,7 +52,7 @@ This
 		  break;
 	  }
     }
-This structure cannot be replaced or destroyed as the karma anchor is randomly generated when the game is started. 
+This structure cannot be replaced or destroyed as the karma anchor is randomly generated when the game is started. a tick function has been created that will update every few seconds instead of every frame for the event that will happen. The
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Sebastien Llewellyn
