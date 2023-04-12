@@ -53,6 +53,7 @@ This
 		  break;
 	  }
     }
+This structure cannot be replaced or destroyed as the karma anchor is randomly generated when the game is started. 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Sebastien Llewellyn
