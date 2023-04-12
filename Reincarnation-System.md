@@ -51,7 +51,7 @@ The karma anchor works in a similar way as it also uses a tick function but inst
 	  }
     }
 
-This structure cannot be replaced or destroyed as the karma anchor is randomly generated when the game is started. a tick function has been created that will update every few seconds instead of every frame for the event that will happen.
+This structure cannot be replaced or destroyed as the karma anchor is randomly generated when the game is started. 
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
