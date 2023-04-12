@@ -10,6 +10,7 @@ The system also uses the zone type file to check what zones are nearby when thes
 
 There are 2 different karma stations that can be placed. These will cost different amounts and they will have different capacities for the number of souls that they can hold at one time. Once the structure is destroyed, the capacity of those stations will reset to 0 and the souls in the station will be deleted.
 
+The karma station will use the building manager, sound and economy manager files as when the building is placed. A sound will play and money will be taken off the currency depending on the station bought.
 
     StructureKarmaStation::~StructureKarmaStation()
     {
