@@ -12,24 +12,6 @@ There are 2 different karma stations that can be placed. These will cost differe
 
 The karma anchor will use a tick function that will update every few seconds instead of every frame. As this structure is randomly generated in the game. It cannot be destroyed or placed.
 
-    void StructureKarmaAnchor::TickStructure(GameData* game_data)
-    {
-	  // The souls will reincarnate after passing through the anchor
-	  // They will go back to the planet
-	  // The soul population will decrease depending on the number of souls that pass through the anchor
-	  ZoneType zone = ZoneType(rand() % 7 + 1);
-	  switch (plane)
-	  {
-	  case Heaven:
-		  population_manager->IncrementZonePopulation(Heaven, zone, -reincarnated_souls);
-		  break;
-
-	  case Hell:
-		  population_manager->IncrementZonePopulation(Hell, zone, -reincarnated_souls);
-		  break;
-	  }
-    }
-
     StructureKarmaStation::~StructureKarmaStation()
     {
 	  // Decreases the number of souls in the station when the structure is destroyed
@@ -49,6 +31,25 @@ The karma anchor will use a tick function that will update every few seconds ins
 
 	  case Hell:
 		  population_manager->IncrementZonePopulation(Hell, zone, station_capacity);
+		  break;
+	  }
+    }
+This 
+
+    void StructureKarmaAnchor::TickStructure(GameData* game_data)
+    {
+	  // The souls will reincarnate after passing through the anchor
+	  // They will go back to the planet
+	  // The soul population will decrease depending on the number of souls that pass through the anchor
+	  ZoneType zone = ZoneType(rand() % 7 + 1);
+	  switch (plane)
+	  {
+	  case Heaven:
+		  population_manager->IncrementZonePopulation(Heaven, zone, -reincarnated_souls);
+		  break;
+
+	  case Hell:
+		  population_manager->IncrementZonePopulation(Hell, zone, -reincarnated_souls);
 		  break;
 	  }
     }
