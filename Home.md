@@ -7,7 +7,6 @@ Included within this wiki is the documentation and demonstration of system used 
 
 - [TDD](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki#tdd)
 - [GDD](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki#gdd)
-- [Section 3](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki#section-3)
 
 ## TDD
 - [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System)
@@ -38,7 +37,3 @@ Included within this wiki is the documentation and demonstration of system used 
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface-gdd)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System-gdd)
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation-gdd)
-
-## Section 3
-
-Section 3 paragraphs here.
