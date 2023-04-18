@@ -53,7 +53,8 @@ The karma anchor works in a similar way as it also uses a tick function but inst
 
 This structure cannot be replaced or destroyed as the karma anchor is randomly generated when the game is started. 
 
-To allow this system to function properly. Karma tracks would need to be created between the two structures
+To allow this system to function properly. Karma tracks would need to be created between the two structures. The karma track uses the economy system as it costs money to place the track and keep it in the game. 
+Once a karma track is placed. It will detect if the track is connected to both karma structures and then set the track to active, so the souls can be reincarnated back to the planet. 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Sebastien Llewellyn
