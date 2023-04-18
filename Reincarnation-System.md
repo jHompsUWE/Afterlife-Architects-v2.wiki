@@ -53,6 +53,7 @@ The karma anchor works in a similar way as it also uses a tick function but inst
 
 This structure cannot be replaced or destroyed as the karma anchor is randomly generated when the game is started. 
 
+To allow this system to function properly. Karma tracks would need to be created between the two structures
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Sebastien Llewellyn
