@@ -1,8 +1,11 @@
 # UserInterface
 
+UI docs here
 
-- [Soul View System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Soul-View-System-gdd)
-
+- [Graph View](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Graphview-gdd)
+- [Soul View](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Soul-View-System-gdd)
+- [Macro Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Macro-Manager-gdd)
+- [Slider](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Slider-gdd)
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 
