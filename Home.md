@@ -9,6 +9,7 @@ Included within this wiki is the documentation and demonstration of system used 
 - [GDD](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki#gdd)
 
 ## TDD
+This is a list of all pages demonstrating the technical design documentation of our project.
 - [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System)
 - [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System)
@@ -23,6 +24,7 @@ Included within this wiki is the documentation and demonstration of system used 
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation)
 
 ## GDD
+This is a list of all pages demonstrating the game design documentation of our project.
 - [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System-gdd)
 - [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-gdd)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System-gdd)
