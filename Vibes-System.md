@@ -1,6 +1,6 @@
 # Vibes System
 
-Vibes docs here
+The vibe system is managed by a vibe tilemap which holds a 2d vector of vibe tiles.
 
 ## Vibe Tile
 
