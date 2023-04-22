@@ -8,8 +8,8 @@ The vibe tile is responsible for managing individual tiles in the game world tha
 
 The VibeTile class will have the following member functions:
 
-- ChangeVibe(int vibe_diff): Changes the vibe value of the tile by adding vibe_diff to the current value. The color of the tile is updated based on the new vibe value.
-- GetVibe(): Returns the current vibe value of the tile.
+- **ChangeVibe(int vibe_diff)**: Changes the vibe value of the tile by adding vibe_diff to the current value. The color of the tile is updated based on the new vibe value.
+- **GetVibe()**: Returns the current vibe value of the tile.
 
 The ChangeVibe function works as follows:
 
