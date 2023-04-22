@@ -1,6 +1,6 @@
 # Economy
 
-The Economy System is a critical game mechanic that simulates the in-game economy and manages the player's money. It is designed to create a sense of realism and challenge for the player while providing opportunities for strategic decision-making.
+The Economy System is a critical game mechanic that simulates the in-game economy and manages the player's money. It is designed to create a sense of realism and challenge for the player while providing opportunities for strategic decision-making. As Afterlife is considered a god-sim game it must follow some restraints within what the player is allowed to do, otherwise it is mearly a construction/sandbox game. Most god-sim games have an easy solution for this and that is to introduce a limitaion on what can be purchased, often with some form of credits or even more commonly money. So Afterlife implemented an economy system to restrain the player so that they can gradually build up their aftelifes and allow certain structures or scenarios to be 'late-game' as it might require high costs or requirements.
 
 ## Goals
 - To create a believable in-game economy system.
