@@ -1,5 +1,5 @@
 
-### Slider - [Oscar Wilkinson]
+# Slider - [Oscar Wilkinson]
 
 The slider class is purely for seperating the slider values and calculations for how much a sprite will move based on the percent change.
 It contains two functions, that is not the constructor function, that will either give a float value on how much the slider sprites position will change, or give the current percent of the slider.
