@@ -47,6 +47,21 @@ And in code looks like this:
 
 ## Vibe Tilemap
 
+The vibe tilemap class is responsible for creating and managing a grid of tiles which can be used to create a 2D map with an adjustable 'vibe' system. This document outlines the functionality and design decisions made for the VibeTilemap class.
+
+The VibeTilemap class has the following member variables:
+
+- std::shared_ptr<TextureManager> texture_manager: A shared pointer to a TextureManager instance, used to retrieve the necessary textures for the VibeTiles.
+- int size: An integer representing the size of the VibeTilemap, which is a square grid.
+- Vector3 start: A 3D vector representing the starting position of the VibeTilemap in world space.
+- std::vector<std::vector<std::unique_ptr<VibeTile>>> vibe_tilemap: A 2D vector of unique pointers to VibeTile instances, representing the VibeTilemap grid.
+
+The VibeTilemap class has the following member functions:
+
+- void VibeChange(Vector3 tile_pos, int vibe_diff, int tile_size, int range): A member function that changes the vibe system of the VibeTilemap at a certain position and scale. It takes in a 3D vector representing the starting position/structure origin, an integer representing the delta of the vibe, an integer representing the size of the area to be changed, and an integer representing the range around the area to be changed. It changes the vibe system of the VibeTilemap at the specified position and scale and also changes the vibe system of the tiles around the specified area.
+
+The VibeChange() function of the VibeTilemap class changes the vibe system of the VibeTilemap at a certain position and scale. It changes the vibe system of the VibeTiles in the specified area and also changes the vibe system of the tiles around the specified area. The function uses a 2D vector of unique pointers to VibeTile instances to represent the VibeTilemap grid. The function loops through the specified area and changes the vibe system of each
+
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Oscar Wilkinson
