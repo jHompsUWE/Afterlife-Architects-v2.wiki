@@ -20,6 +20,7 @@ This is a list of all pages demonstrating the technical design documentation of 
 - [Economy](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Economy)
 - [Event Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Event-Manager)
 - [FSM](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/FSM)
+- [Population Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Population-Manager)
 - [Reincarnation System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Reincarnation-System)
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System)
