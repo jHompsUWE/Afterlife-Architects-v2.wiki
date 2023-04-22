@@ -50,15 +50,15 @@ The vibe tilemap class is responsible for creating and managing a grid of tiles 
 
 The VibeTilemap class has the following member variables:
 
-- std::shared_ptr<TextureManager> texture_manager: A shared pointer to a TextureManager instance, used to retrieve the necessary textures for the VibeTiles.
-- int size: An integer representing the size of the VibeTilemap, which is a square grid.
-- Vector3 start: A 3D vector representing the starting position of the VibeTilemap in world space.
-- std::vector<std::vector<std::unique_ptr<VibeTile>>> vibe_tilemap: A 2D vector of unique pointers to VibeTile instances, representing the VibeTilemap grid.
+- **std::shared_ptr<TextureManager> texture_manager:** A shared pointer to a TextureManager instance, used to retrieve the necessary textures for the VibeTiles.
+- **int size: **An integer representing the size of the VibeTilemap, which is a square grid.
+- **Vector3 start:** A 3D vector representing the starting position of the VibeTilemap in world space.
+- **std::vector<std::vector<std::unique_ptr<VibeTile>>> vibe_tilemap:** A 2D vector of unique pointers to VibeTile instances, representing the VibeTilemap grid.
 
 The VibeTilemap class has the following member functions:
 
-- void VibeChange(Vector3 tile_pos, int vibe_diff, int tile_size, int range): A member function that changes the vibe system of the VibeTilemap at a certain position and scale. It takes in a starting position/structure origin, a delta of the vibe, the size of the area to be changed, and the range around the area to be changed.
-- std::vector<Vector3> CornerExpand(Vector3 point, int range, VibeDirection direction): A private function used along side the VibeChange fucntion. It takes the position, range and direction of where to expand a selection of tiles.
+- **void VibeChange(Vector3 tile_pos, int vibe_diff, int tile_size, int range):** A member function that changes the vibe system of the VibeTilemap at a certain position and scale. It takes in a starting position/structure origin, a delta of the vibe, the size of the area to be changed, and the range around the area to be changed.
+- **std::vector<Vector3> CornerExpand(Vector3 point, int range, VibeDirection direction):** A private function used along side the VibeChange fucntion. It takes the position, range and direction of where to expand a selection of tiles.
 
 The VibeChange() function of the VibeTilemap class changes the vibe system of the VibeTilemap at a certain position and scale. It changes the vibe system of the tiles the area occupies [1], then collects all tiles that will be affected, reaching the sides [2] then reaching the corners of the area [3]. Then loops through these collected area and changes the vibe system of each.
 
