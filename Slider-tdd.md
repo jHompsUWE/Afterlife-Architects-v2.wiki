@@ -37,4 +37,4 @@ These function can be called anywhere within the code of the class it is situate
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
-Worked on by Scott Knapp
+Worked on by Oscar Wilkinson
