@@ -1,4 +1,4 @@
-### Soul View
+# Soul View
 
 Soul docs here
 
