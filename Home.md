@@ -29,15 +29,10 @@ This is a list of all pages demonstrating the technical design documentation of 
 ## GDD
 This is a list of all pages demonstrating the game design documentation of our project.
 - [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System-gdd)
-- [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-gdd)
+- [Audio](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-gdd)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System-gdd)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera-gdd)
-- [Data Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Data-Manager-gdd)
 - [Economy](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Economy-gdd)
-- [Event Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Event-Manager-gdd)
-- [FSM](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/FSM-gdd)
-- [Reincarnation System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Reincarnation-System-gdd)
-- [Soul View System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Soul-View-System-gdd)
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface-gdd)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System-gdd)
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation-gdd)
