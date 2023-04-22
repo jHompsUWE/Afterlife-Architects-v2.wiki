@@ -72,6 +72,53 @@ The generateBelief function gets the total population of a chosen plane and sele
         return temp_string;
     }
 
+The generateRandSoul function randomizes the name, plane, punishment/virtue, time left in the afterlife, and religion.
+
+    void SoulViewWindow::generateRandSoul()
+    {
+        // Don't generate soul if there are none
+        if (population_manager->GetTotalSouls() == 0) { return; }
+
+        // Get random name out of name array
+        string temp_string = random_names[std::rand() % random_names.size()];
+        text_vec[0]->ChangeString(temp_string);
+
+        float heaven_percentage = population_manager->GetTotalSoulsForPlane(Heaven) / (float)population_manager->GetTotalSouls();
+        PlaneType hell_or_heaven;
+        // If distribution is ONLY hell
+        if (heaven_percentage == 0)
+        {
+            hell_or_heaven = Hell;
+        }
+        // If distribution is ONLY heaven
+        else if (heaven_percentage == 100)
+        {
+            hell_or_heaven = Heaven;
+        }
+        else
+        {
+            // Otherwise get random chance of either plane
+            float rand_perc = (rand() % 100) * 0.01f;
+            if (heaven_percentage > rand_perc) { hell_or_heaven = Heaven; }
+            else { hell_or_heaven = Hell; }
+        }
+
+        // Say random punishment or reward based off chosen plane
+        switch (hell_or_heaven)
+        {
+        case Heaven: text_vec[1]->ChangeString("Rewarded for " + generateZone(hell_or_heaven)); break;
+        case Hell: text_vec[1]->ChangeString("Punished for " + generateZone(hell_or_heaven)); break;
+        }
+        // Generate random duration of stay
+        text_vec[2]->ChangeString("Years left at location: " + std::to_string(rand() % 950 + 50));
+        // Generate random beleif out of percentage chances
+        text_vec[3]->ChangeString("Believes in " + generateBelief(hell_or_heaven) + "ism");
+    }
+
+Here is the soul view after a random soul is generated.
+
+![image](https://user-images.githubusercontent.com/95930453/233802930-93b8790c-97c2-458b-a783-36f6e591e881.png)
+
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Oscar Wilkinson
