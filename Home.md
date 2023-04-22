@@ -9,8 +9,8 @@ Included within this wiki is the documentation and demonstration of system used 
 - [GDD](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki#gdd)
 
 ## TDD
-- [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System)
 - [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System)
+- [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera)
 - [Data Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Data-Manager)
@@ -23,8 +23,8 @@ Included within this wiki is the documentation and demonstration of system used 
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation)
 
 ## GDD
-- [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-gdd)
 - [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System-gdd)
+- [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-gdd)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System-gdd)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera-gdd)
 - [Data Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Data-Manager-gdd)
