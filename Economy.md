@@ -31,7 +31,9 @@ The variables such as t_roads, s_count and such are updated through other classe
 	void IncrementMoney(float money_increase) { money += money_increase; }
 	void SetMoney(float new_amount) { money = new_amount; }
 	void SetRaD(float _rad) { rad_prod_percent = _rad; };
+
 And there are the read functions:
+
 	int GetYear() { return year; }
 	float GetRaD() { return rad_prod_percent; };
 	float GetMoney() { return money; }
