@@ -4,9 +4,9 @@ The soulview is one of the UI windows that displays information about a random S
 
 Methods:
 
-- generateBelief(PlaneType plane): Method that generates a random religious belief based off the current population.
-- generateZone(PlaneType plane): Method that generates a random zone based off the current population.
-- generateRandSoul(): Method that generates a random soul with a random name, reward/punishment, time left on the plane, and religion.
+- **generateBelief(PlaneType plane):** Method that generates a random religious belief based off the current population.
+- **generateZone(PlaneType plane):** Method that generates a random zone based off the current population.
+- **generateRandSoul():** Method that generates a random soul with a random name, reward/punishment, time left on the plane, and religion.
 
 The generateZone function gets the total population of a chosen plane and selects a random sin/virtue (based off of the plane) which is influenced by the spread of zones in that planes population.
 
