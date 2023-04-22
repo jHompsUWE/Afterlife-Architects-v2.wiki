@@ -21,6 +21,8 @@ The ChangeVibe function works as follows:
 - If the vibe value is less than -16, clamp it to -16.
 - Update the color of the tile using the SetColor function of the Quad object.
 
+![vibe_val_diag](https://user-images.githubusercontent.com/95930453/233798129-67f08bce-ce0f-44e8-a6d7-7805726aa111.png)
+
 And in code looks like this:
 
 	void VibeTile::ChangeVibe(int vibe_diff)
