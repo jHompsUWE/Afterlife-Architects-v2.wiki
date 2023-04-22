@@ -1,4 +1,4 @@
-# UserInterface
+# User Interface
 
 UI docs here
 
