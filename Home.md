@@ -1,5 +1,7 @@
 # Afterlife Architects Wiki
 
+![image](https://user-images.githubusercontent.com/95930453/233791188-a0f4b4f0-42e3-4658-a335-2d32320588f9.png)
+
 This is the wiki for our GEP submission based on the 1996 game Afterlife.
 Included within this wiki is the documentation and demonstration of system used and implemented.
 
