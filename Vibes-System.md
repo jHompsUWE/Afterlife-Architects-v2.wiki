@@ -138,7 +138,7 @@ The VibeChange() function is as follows:
 		added_positions.clear();
 	}
 
-The CornerExpand() function returns all of the tiles that would be reached. It narrows down the box that will be searched depending on the direction of influence, which is the VibeDirection.
+The CornerExpand() function returns all of the tiles that would be reached. It narrows down the box that will be searched depending on the direction of influence, which is the VibeDirection. Then it will iterate through every tile in that box, if that tile is within the range stated then it is added to the list of positions and returned once all tiles are checked.
 
 The CornerExpand() function is as follows:
 
