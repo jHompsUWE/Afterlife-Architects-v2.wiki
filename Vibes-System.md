@@ -58,11 +58,12 @@ The VibeTilemap class has the following member variables:
 
 The VibeTilemap class has the following member functions:
 
-- void VibeChange(Vector3 tile_pos, int vibe_diff, int tile_size, int range): A member function that changes the vibe system of the VibeTilemap at a certain position and scale. It takes in a starting position/structure origin, a delta of the vibe, the size of the area to be changed, and the range around the area to be changed. It changes the vibe system of the VibeTilemap at the specified position and scale and also changes the vibe system of the tiles around the specified area.
+- void VibeChange(Vector3 tile_pos, int vibe_diff, int tile_size, int range): A member function that changes the vibe system of the VibeTilemap at a certain position and scale. It takes in a starting position/structure origin, a delta of the vibe, the size of the area to be changed, and the range around the area to be changed.
 - std::vector<Vector3> CornerExpand(Vector3 point, int range, VibeDirection direction): A private function used along side the VibeChange fucntion. It takes the position, range and direction of where to expand a selection of tiles.
 
-The VibeChange() function of the VibeTilemap class changes the vibe system of the VibeTilemap at a certain position and scale. It changes the vibe system of the VibeTiles in the specified area and also changes the vibe system of the tiles around the specified area. The function uses a 2D vector of unique pointers to VibeTile instances to represent the VibeTilemap grid. The function loops through the specified area and changes the vibe system of each
+The VibeChange() function of the VibeTilemap class changes the vibe system of the VibeTilemap at a certain position and scale. It changes the vibe system of the VibeTiles in the specified area and also changes the vibe system of the tiles around the specified area. Then loops through the specified area and changes the vibe system of each.
 
+The code is as follows:
 
 	// Change square of area contained
 	for (int x = 0; x < tile_size; x++)
