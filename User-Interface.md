@@ -3,7 +3,9 @@
 UI docs here
 
 [To Sub Page 1](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Ui-Sub-Section-1)
+
 [To Graph View](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Graphview-tdd)
+
 [To Slider](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Slider-tdd)
 
 
