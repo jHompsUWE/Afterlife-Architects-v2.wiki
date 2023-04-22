@@ -12,7 +12,8 @@ As Afterlife is considered a god-sim game it must follow some restraints within 
 The EconomyManager class is responsible for managing the in-game economy. It tracks the player's money, calculates money generation and loss, and dictates the time required for an in-game year to pass.
 
 Money is generated in two methods: population gain and from the existing population.
-Money is lost with one method: structure upkeep, or limited to road upkeep.
+
+Money is lost with one method: road upkeep.
 
 The manager must also allow the player to purchase structures using the a purchase structure function.
 
