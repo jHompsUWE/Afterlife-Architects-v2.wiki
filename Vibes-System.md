@@ -61,77 +61,135 @@ The VibeTilemap class has the following member functions:
 - void VibeChange(Vector3 tile_pos, int vibe_diff, int tile_size, int range): A member function that changes the vibe system of the VibeTilemap at a certain position and scale. It takes in a starting position/structure origin, a delta of the vibe, the size of the area to be changed, and the range around the area to be changed.
 - std::vector<Vector3> CornerExpand(Vector3 point, int range, VibeDirection direction): A private function used along side the VibeChange fucntion. It takes the position, range and direction of where to expand a selection of tiles.
 
-The VibeChange() function of the VibeTilemap class changes the vibe system of the VibeTilemap at a certain position and scale. It changes the vibe system of the VibeTiles in the specified area and also changes the vibe system of the tiles around the specified area. Then loops through the specified area and changes the vibe system of each.
+The VibeChange() function of the VibeTilemap class changes the vibe system of the VibeTilemap at a certain position and scale. It changes the vibe system of the tiles the area occupies [1], then collects all tiles that will be affected, reaching the sides [2] then reaching the corners of the area [3]. Then loops through these collected area and changes the vibe system of each.
 
-The code is as follows:
+![diag_vibe](https://user-images.githubusercontent.com/95930453/233797228-77467c32-401f-4491-8e91-472c15f855c1.png)
 
-	// Change square of area contained
-	for (int x = 0; x < tile_size; x++)
+The VibeChange() function is as follows:
+
+		void VibeTilemap::VibeChange(Vector3 tile_pos, int vibe_diff, int tile_size, int range)
 	{
-		for (int z = 0; z < tile_size; z++)
+		// Change square of area contained
+		for (int x = 0; x < tile_size; x++)
 		{
-			vibe_tilemap[tile_pos.x + x][tile_pos.z + z]->ChangeVibe(vibe_diff);
-		}
-	}
-
-	// Collect a vector of positions to later check for vibe change
-	std::vector<Vector3> added_positions;
-
-	// Box to the left, right, above and below
-	for (int i = 0; i < tile_size; i++)
-	{
-		for (int r = 0; r < range; r++)
-		{
-			added_positions.emplace_back(Vector3(tile_pos.x + i, 0, tile_pos.z - r - 1));
-			added_positions.emplace_back(Vector3(tile_pos.x + i, 0, tile_pos.z + r + tile_size));
-			added_positions.emplace_back(Vector3(tile_pos.x - r - 1, 0, tile_pos.z + i));
-			added_positions.emplace_back(Vector3(tile_pos.x + r + tile_size, 0, tile_pos.z + i));
-		}
-	}
-	if (range > 1)
-	{
-		// Expand for all four corners 
-		std::vector<Vector3> corner_positions;
-		std::vector<Vector3> corner_expand;
-		corner_positions.emplace_back(Vector3(tile_pos.x + tile_size, 0, tile_pos.z + tile_size));
-		corner_positions.emplace_back(Vector3(tile_pos.x - 1, 0, tile_pos.z - 1));
-		corner_positions.emplace_back(Vector3(tile_pos.x - 1, 0, tile_pos.z + tile_size));
-		corner_positions.emplace_back(Vector3(tile_pos.x + tile_size, 0, tile_pos.z - 1));
-		for (int i = 0; i < 4; i++)
-		{
-			corner_expand = CornerExpand(corner_positions[i], range, VibeDirection(i));
-			for (int i = 0; i < corner_expand.size(); i++)
+			for (int z = 0; z < tile_size; z++)
 			{
-				added_positions.emplace_back(corner_expand[i]);
+				vibe_tilemap[tile_pos.x + x][tile_pos.z + z]->ChangeVibe(vibe_diff);
 			}
 		}
-		corner_expand.clear();
+
+		// Collect a vector of positions to later check for vibe change
+		std::vector<Vector3> added_positions;
+
+		// Box to the left, right, above and below
+		for (int i = 0; i < tile_size; i++)
+		{
+			for (int r = 0; r < range; r++)
+			{
+				added_positions.emplace_back(Vector3(tile_pos.x + i, 0, tile_pos.z - r - 1));
+				added_positions.emplace_back(Vector3(tile_pos.x + i, 0, tile_pos.z + r + tile_size));
+				added_positions.emplace_back(Vector3(tile_pos.x - r - 1, 0, tile_pos.z + i));
+				added_positions.emplace_back(Vector3(tile_pos.x + r + tile_size, 0, tile_pos.z + i));
+			}
+		}
+		if (range > 1)
+		{
+			// Expand for all four corners 
+			std::vector<Vector3> corner_positions;
+			std::vector<Vector3> corner_expand;
+			corner_positions.emplace_back(Vector3(tile_pos.x + tile_size, 0, tile_pos.z + tile_size));
+			corner_positions.emplace_back(Vector3(tile_pos.x - 1, 0, tile_pos.z - 1));
+			corner_positions.emplace_back(Vector3(tile_pos.x - 1, 0, tile_pos.z + tile_size));
+			corner_positions.emplace_back(Vector3(tile_pos.x + tile_size, 0, tile_pos.z - 1));
+			for (int i = 0; i < 4; i++)
+			{
+				corner_expand = CornerExpand(corner_positions[i], range, VibeDirection(i));
+				for (int i = 0; i < corner_expand.size(); i++)
+				{
+					added_positions.emplace_back(corner_expand[i]);
+				}
+			}
+			corner_expand.clear();
+		}
+
+		// Depending on an odd or even sized structure, change the structure pivot
+		Vector2 offset = Vector2(0,0);
+		int range_boost = 0;
+		if (tile_size % 2 == 0)
+		{
+			offset = Vector2(-0.5f, -0.5f);
+		}
+		else
+		{
+			range_boost = 1;
+		}
+		// For each added position, check if it is a valid tile
+		// Get the distance of it from the centre of the structure
+		// Change vibe value based on the distance
+		float pos_dist;
+		for (int i = 0; i < added_positions.size(); i++)
+		{
+			if (ValidTile(added_positions[i]))
+			{
+				pos_dist = abs(tile_pos.x - added_positions[i].x + (tile_size / 2)+ offset.x)  + abs(tile_pos.z - added_positions[i].z + (tile_size / 2) + offset.y);
+				vibe_tilemap[added_positions[i].x][added_positions[i].z]->ChangeVibe(vibe_diff * (1 + range_boost + range - pos_dist + tile_size / 2) / range);
+			}
+		}
+		added_positions.clear();
 	}
 
-	// Depending on an odd or even sized structure, change the structure pivot
-	Vector2 offset = Vector2(0,0);
-	int range_boost = 0;
-	if (tile_size % 2 == 0)
+The CornerExpand() function returns all of the tiles that would be reached. It narrows down the box that will be searched depending on the direction of influence, which is the VibeDirection.
+
+The CornerExpand() function is as follows:
+
+	std::vector<Vector3> VibeTilemap::CornerExpand(Vector3 point, int range, VibeDirection direction)
 	{
-		offset = Vector2(-0.5f, -0.5f);
-	}
-	else
-	{
-		range_boost = 1;
-	}
-	// For each added position, check if it is a valid tile
-	// Get the distance of it from the centre of the structure
-	// Change vibe value based on the distance
-	float pos_dist;
-	for (int i = 0; i < added_positions.size(); i++)
-	{
-		if (ValidTile(added_positions[i]))
+		std::vector<Vector3> temp_list;
+		int min_x = -range + 1;
+		int max_x = range - 1;
+		int min_z = -range + 1;
+		int max_z = range - 1;
+
+		// Alter min and max pos based on direction based enum
+		switch (direction)
 		{
-			pos_dist = abs(tile_pos.x - added_positions[i].x + (tile_size / 2)+ offset.x)  + abs(tile_pos.z - added_positions[i].z + (tile_size / 2) + offset.y);
-			vibe_tilemap[added_positions[i].x][added_positions[i].z]->ChangeVibe(vibe_diff * (1 + range_boost + range - pos_dist + tile_size / 2) / range);
+		case Vibe_Right:
+			max_x = 0;
+			min_z = 0;
+			break;
+		case Vibe_Left:
+			min_x = 0;
+			max_z = 0;
+			break;
+		case Vibe_Up:
+			min_x = 0;
+			min_z = 0;
+			break;
+		case Vibe_Down:
+			max_x = 0;
+			max_z = 0;
+			break;
+		default:
+			std::cout << "Vibe error" << std::endl;
+			break;
 		}
+		// Iteration through box of min and max x,y values
+		Vector3 temp_vec;
+		for (int x = min_x; x <= max_x; x++)
+		{
+			for (int z = min_z; z <= max_z; z++)
+			{
+				// If within range then add to vector of positions
+				if (abs(x) + abs(z) < range - 1)
+				{ 
+					temp_vec = Vector3(point.x + x, 0, point.z + z);
+					temp_list.emplace_back(temp_vec);
+				}
+			}
+		}
+
+		return temp_list;
 	}
-	added_positions.clear();
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
