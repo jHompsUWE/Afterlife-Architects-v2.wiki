@@ -1,7 +1,5 @@
 # Building System
 
-Building docs
-
 ## Structures
 
 ### Building Structure - [Oscar Wilkinson]
