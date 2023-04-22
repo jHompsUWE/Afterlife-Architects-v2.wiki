@@ -30,6 +30,11 @@ It contains two functions, that is not the constructor function, that will eithe
 		return position_change;
 	}
 
+The only extra setup required for sliders to be used in any class / ui window is to 'link' them with an image, which will often have another image to represent the whole slider bar. The slider class is implemented by making a new instance, often with used in a vector which has its index matching with the images index. This can then be utilised in two lines.
+
+    Vector2 new_pos = Vector2(sliders[slider_index]->updateSlider(perc_change, window_res.x), 0) + image_vec[2 * slider_index + 1]->GetPos()
+    image_vec[2 * slider_index + 1]->SetPos(new_pos);
+
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Scott Knapp
