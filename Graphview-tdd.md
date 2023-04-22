@@ -1,5 +1,5 @@
 
-# Graphview - [Oscar Wilkinson]
+# Graphview
 
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
