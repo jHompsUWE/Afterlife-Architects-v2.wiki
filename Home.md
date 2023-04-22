@@ -18,7 +18,6 @@ Included within this wiki is the documentation and demonstration of system used 
 - [Event Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Event-Manager)
 - [FSM](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/FSM)
 - [Reincarnation System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Reincarnation-System)
-- [Soul View System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Soul-View-System)
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System)
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation)
