@@ -63,7 +63,7 @@ Update:
 
 ### Fault System
 
-Dialogue needs to be locked under certain conditions otherwise every possible dialogue is offered to the user, which goes against the theme of the advisors. This lock can be acheived by adding or removing something called 'Faults'. Faults act as a stack of integers which point to multiple variables dictating how the fault opperates. Faults are broken down into: the start of the dialogue, the title of this sequence of dialogues, and which of the advisors are going to talk. Only 5 faults can be stored at a time as there are only 5 option buttons in the UI window.
+Dialogue needs to be locked under certain conditions otherwise every possible dialogue is offered to the user, which goes against the theme of the advisors. This lock can be achieved by adding or removing something called 'Faults'. Faults act as a stack of integers which point to multiple variables dictating how the fault operates. Faults are broken down into: the start of the dialogue, the title of this sequence of dialogues, and which of the advisors are going to talk. Only 5 faults can be stored at a time as there are only 5 option buttons in the UI window.
 
 When a fault is added or removed then the UI needs to update which is done by sending what all 5 current faults are / aren't.
 
