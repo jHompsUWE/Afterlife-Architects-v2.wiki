@@ -65,24 +65,24 @@ Once a karma track is placed. It will detect if the track is connected to both k
 		    }
 		    break;
 
-	  case KarmaStation_T1:
-	  case KarmaStation_T2:
-		  if (!IsKarmaTrackNearby)
-		  {
-			  population_manager->IncrementZoneCapacity(plane, zone_type, true);
-		  }
-		  break;
+	    case KarmaStation_T1:
+	    case KarmaStation_T2:
+		    if (!IsKarmaTrackNearby)
+		    {
+			    population_manager->IncrementZoneCapacity(plane, zone_type, true);
+		    }
+		    break;
 
-	  case KarmaTrack:
-		  economy_manager->PurchaseStructure(5);
-		  tilemap[tile_pos.x][tile_pos.z]->SetZoneType(zone_type);
-		  total_karma_tracks++;
-		  economy_manager->SetTotalKarmaTracks(total_karma_tracks);
-		  break;
+	    case KarmaTrack:
+		    economy_manager->PurchaseStructure(5);
+		    tilemap[tile_pos.x][tile_pos.z]->SetZoneType(zone_type);
+		    total_karma_tracks++;
+		    economy_manager->SetTotalKarmaTracks(total_karma_tracks);
+		    break;
 
-	  default:
-		  break;
-	  }
+	    default:
+		    break;
+	    }
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
 Worked on by Sebastien Llewellyn
