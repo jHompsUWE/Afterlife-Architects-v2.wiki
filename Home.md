@@ -42,27 +42,27 @@ This is a list of all pages demonstrating the game design documentation of our p
 
 **Oscar Wilkinson:**
 - Advisors - (Manager, Ancillary)
-- Vibes
-- Economy
 - Audio - (Manager, Music)
+- Economy
 - UI - (Graph view, Soul view, Macro manager, advisors, Audio settings, Slider)
+- Vibes
 
 **Simone Farinelli:**
-- World Generation
 - Arcade Build
 - Pathfinding
+- World Generation
 
 **Scott Knapp:**
-- UI - (Button, Window, Popups, Purchase Interface, Main Panel)
 - FSM
+- UI - (Button, Window, Popups, Purchase Interface, Main Panel)
 
 **Elvin Nicholson:**
-- Tile map
 - Building
+- Camera
 - Population
 - Level Editor Ancillary
 - Structure Editor Ancillary
-- Camera
+- Tile map
 
 **Sebastien Llewellyn:**
 - Audio - (Sound)
