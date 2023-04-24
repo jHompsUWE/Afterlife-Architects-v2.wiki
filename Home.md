@@ -13,7 +13,7 @@ Included within this wiki is the documentation and demonstration of system used 
 
 ## TDD
 This is a list of all pages demonstrating the technical design documentation of our project.
-- [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System)
+- [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System-TDD)
 - [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera)
@@ -29,7 +29,7 @@ This is a list of all pages demonstrating the technical design documentation of 
 
 ## GDD
 This is a list of all pages demonstrating the game design documentation of our project.
-- [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System-gdd)
+- [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System-GDD)
 - [Audio](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-gdd)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System-gdd)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera-gdd)
