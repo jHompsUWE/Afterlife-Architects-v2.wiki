@@ -40,3 +40,23 @@ This is a list of all pages demonstrating the game design documentation of our p
 
 ## Key Responsibilities
 
+Oscar W:
+- 1
+- 2
+
+Simon F:
+- 1
+- 2
+
+Scott K:
+- 1
+- 2
+
+Elvin N:
+- 1
+- 2
+
+Sebastien L:
+- 1
+- 2
+
