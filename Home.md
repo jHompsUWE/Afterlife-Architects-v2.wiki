@@ -9,6 +9,7 @@ Included within this wiki is the documentation and demonstration of system used 
 
 - [TDD](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki#tdd)
 - [GDD](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki#gdd)
+- [Key Responsibilites](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki#key-responsibilities)
 
 ## TDD
 This is a list of all pages demonstrating the technical design documentation of our project.
@@ -36,3 +37,6 @@ This is a list of all pages demonstrating the game design documentation of our p
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface-gdd)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System-gdd)
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation-gdd)
+
+## Key Responsibilities
+
