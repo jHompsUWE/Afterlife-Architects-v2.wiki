@@ -56,14 +56,14 @@ This structure cannot be replaced or destroyed as the karma anchor is randomly g
 To allow this system to function properly. Karma tracks would need to be created between the two structures. The karma track uses the economy system as it costs money to place the track and keep it in the game. 
 Once a karma track is placed. It will detect if the track is connected to both karma structures and then set the track to active, so the souls can be reincarnated back to the planet. 
 
-  switch (zone_type)
-	  {
-	  case KarmaAnchor:
-		  if (!IsKarmaTrackNearby)
-		  {
-			  population_manager->IncrementZonePopulation(plane, zone_type, false);
-		  }
-		  break;
+    switch (zone_type)
+	    {
+	    case KarmaAnchor:
+		    if (!IsKarmaTrackNearby)
+		    {
+			    population_manager->IncrementZonePopulation(plane, zone_type, false);
+		    }
+		    break;
 
 	  case KarmaStation_T1:
 	  case KarmaStation_T2:
