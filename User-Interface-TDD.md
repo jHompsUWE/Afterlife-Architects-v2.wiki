@@ -2,12 +2,12 @@
 
 UI docs here
 
-- [Sub Page 1](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Ui-Sub-Section-1)
-- [Graph View](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Graphview-tdd)
-- [Soul View](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Soul-View-System)
-- [Macro Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Macro-Manager)
-- [Slider](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Slider-tdd)
-- [remote panel](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/remote-Panel-tdd)
+- [Sub Page 1](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Ui-Sub-Section-1-TDD)
+- [Graph View](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Graphview-TDD)
+- [Soul View](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Soul-View-System-TDD)
+- [Macro Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Macro-Manager-TDD)
+- [Slider](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Slider-TDD)
+- [remote panel](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/remote-Panel-TDD)
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
