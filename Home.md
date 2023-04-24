@@ -40,23 +40,23 @@ This is a list of all pages demonstrating the game design documentation of our p
 
 ## Key Responsibilities
 
-Oscar Wilkinson:
+**Oscar Wilkinson:**
 - Advisors - (Manager, Ancillary)
 - Vibes
 - Economy
 - Audio - (Manager, Music)
 - UI - (Graph view, Soul view, Macro manager, advisors, Audio settings, Slider)
 
-Simone Farinelli:
+**Simone Farinelli:**
 - World Generation
 - Arcade Build
 - Pathfinding
 
-Scott Knapp:
+**Scott Knapp:**
 - UI - (Button, Window, Popups, Purchase Interface, Main Panel)
 - FSM
 
-Elvin Nicholson:
+**Elvin Nicholson:**
 - Tile map
 - Building
 - Population
@@ -64,7 +64,7 @@ Elvin Nicholson:
 - Structure Editor Ancillary
 - Camera
 
-Sebastien Llewellyn:
+**Sebastien Llewellyn:**
 - Audio - (Sound)
 - Reincarnation
 
