@@ -34,6 +34,7 @@ This is a list of all pages demonstrating the game design documentation of our p
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System-GDD)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera-GDD)
 - [Economy](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Economy-GDD)
+- [Reincarnation System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Reincarnation System-GDD)
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface-GDD)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System-GDD)
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation-GDD)
