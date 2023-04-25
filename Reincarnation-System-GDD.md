@@ -6,7 +6,7 @@ Conclusion
 Other systems used
 [Audio system](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-GDD)
 [Building system]
-[Economy system]
+[Economy system](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Economy-GDD)
 [Population system]
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
