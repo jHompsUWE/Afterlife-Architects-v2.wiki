@@ -1,4 +1,4 @@
-# Gates
+# UI purchase windows
 
 
 
@@ -17,9 +17,19 @@ the Gate user interface (UI) window is used to access the building system so gat
 
 ![Gates](https://user-images.githubusercontent.com/92106750/234934770-64a18fea-6d4d-4568-8afe-1bfe14efdd9f.png)
 
+the Karma user interface (UI) window is used to access the building system so karma stations can be built in the game world.  
 
+![Karma](https://user-images.githubusercontent.com/92106750/234939780-66816aa9-831d-4483-a27b-36d5c7816c2d.png)
 
-The code for making the Gate UI window
+the Topias user interface (UI) window is used to access the building system so Topias can be built in the game world.  
+
+![Topias](https://user-images.githubusercontent.com/92106750/234940149-2052a6fa-02f2-41e4-be6f-e01bac9b119b.png)
+
+the Training Centre user interface (UI) window is used to access the building system so Training Centres can be built in the game world. 
+
+![TrainingCenters](https://user-images.githubusercontent.com/92106750/234940618-66637cd5-8354-4e23-bb93-61c1d08a8385.png)
+
+The code for making a UI window
 
     UIWindow::UIWindow(Vector2 _windowPosition, ID3D11Device* _d3dDevice,
         std::string _filepath, Vector2 _setScale)
@@ -41,8 +51,9 @@ The code for making the Gate UI window
         AL::NewEventManager::AddEventReceiver(false, this, AL::EventType::event_cursor_interact);
     } 
 
+when a UI window is made it requires parameters to be set the first is the _windowPosition, a vector of an X and Y position, which allows the window to be placed in the game world at a certain location. the next is the _d3dDevice so the window knows the device it belongs to, then a std::string _filepath, this is the background image location in the project. lastly, _setScale a vector of an X and Y to set the scale of the window based on the background. image              
 
-code for setting the position of the UI Gate window.
+code for setting the position of the UI window.
 
     void UIWindow::setPostion(Vector2 _panelPosition)
     {
@@ -65,7 +76,9 @@ code for setting the position of the UI Gate window.
         panel_pos = _panelPosition;
     }
 
-The code for updating the size of the Gate UI panel is as follows.
+this function receives a Vector2 _panelPosition from the constructor and sets the position of the UI window.  
+
+The code for updating the size of the UI Window is as follows.
  
     void UIWindow::reSize(Vector2 game_res)
     {
@@ -86,7 +99,7 @@ The code for updating the size of the Gate UI panel is as follows.
         }
     }
 
-
+this function updates a Vector2 game_res from the constructor and updates the position and the scale of the UI window.  
 
 code for checking if the mouse cursor is over the window.
 
@@ -98,6 +111,7 @@ code for checking if the mouse cursor is over the window.
         
         return false;
     }
+
 code showing the update for when a window is resized 
 
         //updates buttons
