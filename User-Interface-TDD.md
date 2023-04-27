@@ -9,7 +9,7 @@ UI docs here
 - [Slider](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Slider-TDD)
 - [remote panel](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/remote-Panel-TDD)
 - [Button](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Button-TDD)
-- [UI Window](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/UI-Window-TDD)
+- [UI Purchase Window](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/UI-Purchase-Window-TDD)
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
