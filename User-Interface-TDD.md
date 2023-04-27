@@ -8,6 +8,7 @@ UI docs here
 - [Macro Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Macro-Manager-TDD)
 - [Slider](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Slider-TDD)
 - [remote panel](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/remote-Panel-TDD)
+- [Button](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Button-TDD)
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
