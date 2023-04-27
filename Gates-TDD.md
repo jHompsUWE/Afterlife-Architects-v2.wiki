@@ -98,7 +98,32 @@ code for checking if the mouse cursor is over the window.
         
         return false;
     }
+code showing the update for when a window is resized 
 
+        //updates buttons
+        for (const auto& button : buttons)
+        {
+            button->update(_gameData);
+            if(button->close_window)
+            {
+                setVisibility(false);
+                button->close_window = false;
+            }
+        }
+     
+        //window background
+        windowBackGround->Tick(_gameData);
+
+        //updates texts
+        for (const auto& text : text_vec)
+        {
+            if(text != nullptr)
+            {
+                text->Tick(_gameData);
+            }
+        }
+
+this allows the each button and texts inside the window to update with the window itself 
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
