@@ -16,7 +16,7 @@ Once any sound was finished playing it would remove the sound instance from the 
 It would shuffle the music array, and would make sure it would not replay the same song at the beginning.
 
 ### Sound Class - Created by Sebastien LLewellyn
-The reason the sound class was created is for the game to be able to play the sounds/music from the sounds folder. The function will check the name of the sound file and check if it is a wav as this is the only file type that scarle can use for audio. Finally, the sound will then use the audio engine that scarle provides to play the sound with the set volume, pitch and pan. These parameter's can be changed by altering the variables. This section will then link to the created audio manager that will handle how the sounds/music are played.
+The reason the sound class was created is for the game to be able to play the sounds/music from the sounds folder. The function will check the name of the sound file and check if it is a WAV as this is the only file type that scarle can use for audio. Finally, the sound will then use the audio engine that scarle provides to play the sound with the set volume, pitch and pan. These parameter's can be changed by altering the variables. This section will then link to the created audio manager that will handle how the sounds/music are played.
 
     Sound::Sound(AudioEngine* _audEngine, std::string _filename)
     {
