@@ -48,9 +48,12 @@ This is a list of all pages demonstrating the game design documentation of our p
 - Vibes
 
 **Simone Farinelli:**
-- Arcade Build
 - Pathfinding
 - World Generation
+- FSM
+- Event Manager
+- Data Manager
+- Arcade / Vanilla Builds
 
 **Scott Knapp:**
 - FSM
