@@ -6,7 +6,7 @@ This effect was achieved by using the following lines of code:
 ```cpp
 Vector3 cameraTarget; // The point the camera is looking at
 Vector3 cameraPos; // The position of the camera in the 3D game world
-Vector3 cameraOffset = Vector3(-10.0f, tan(30) * (10 * sqrt(2)), -10.0f); // Used to tilt the camera at an isometric angle
+Vector3 cameraOffset = Vector3(-10.0f, tan(30) * (10 * sqrt(2)), -10.0f); // Tilts the camera at an isometric angle
 
 float zoom; // Zoom value of the camera
 float nearPlane; // Near clipping plane of the camera
