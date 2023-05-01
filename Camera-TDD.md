@@ -38,7 +38,7 @@ Vector3 worldPos = XMVector3Unproject(mouseScreenPos, // Position of the mouse o
 ```
 However, the value of the resultant worldPos can be anywhere along the black line as seen in the figure below. Since this value is essentially random, it cannot be used to find the position of the player's click on the plane.  
 
-<img src="https://user-images.githubusercontent.com/92233862/235548855-112302d5-6b31-401b-a562-3a336fdf37e0.png" width=50%>  
+<img src="https://user-images.githubusercontent.com/92233862/235548855-112302d5-6b31-401b-a562-3a336fdf37e0.png" width=70%>  
 
 Hence, a parametric equation was used to find the position of a point along a direction at Y-axis = 0. This value of Y-axis is used because the plane exists at this level.
 ```cpp
