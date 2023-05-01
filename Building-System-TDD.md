@@ -5,6 +5,7 @@ The Building System covers various components that supports the creation and man
 * Vibe Tilemap
 * [Building Manager](#building-manager)
 * [Population Manager](#population-manager)
+* [Building Evolution](#building-evolution)
 
 All of these components are part of the Building System so other systems such as the UI can interact with it easier.  
 
@@ -156,3 +157,55 @@ buildingManager->DestroyStructure(structurePos);
 ```
 
 ## Population Manager
+The Population Manager is responsible for tracking and managing all the souls within heaven and hell. This also includes angles for heaven, and demons for hell.  
+There are 7 different types of souls within the Afterlife:
+1. Green (Envy in hell, Contentment in heaven)
+2. Yellow (Avarice in hell, Charity in heaven)
+3. Orange (Gluttony in hell, Temperance in heaven)
+4. Brown (Sloth in hell, Diligence in heaven)
+5. Purple (Lust in hell, Chastity in heaven)
+6. Red (Wrath in hell, Peacefulness in heaven)
+7. Blue (Pride in hell, Humility in heaven)
+
+The Population Manager exists in a singleton design pattern to provide global access, so the UI system and the structures can have an easy access to it. The number of souls and their capacity can be easily manipulated using the following function:
+```cpp
+// Get pointer to populationManager from singleton
+PopulationManager* populationManager = GameplaySingletons::GetPopulationManager();
+
+// Increment souls by 10 to a random virtue in heaven
+int incrementVal = 10;
+ZoneType zone = ZoneType(rand() % 7 + 1);
+populationManager->IncrementZonePopulation(PlaneType::Heaven, zone, incrementVal);
+
+// Decrement soul capacity of Wrath souls in hell by 10
+int decrementVal = -10;
+populationManager->IncrementZoneCapacity(PLaneType::Hell, ZoneType::Red, decrementVal);
+```  
+
+The Population Manager is also used to automatically create new fate buildings whenever the soul population exceeds their capacity. In the afterlife game, this functionality exists within the Building System
+```cpp
+// Get pointer to populationManager from singleton
+PopulationManager* populationManager = GameplaySingletons::GetPopulationManager();
+
+ZoneType type = ZoneType::Green;
+
+if(!populationManager->GetZoneFull(PlaneType::Heaven, type))
+{
+  // Green soul is not full in heaven
+  if(populationManager->PopulationCheck(PlaneType::Heaven, type))
+  {
+    // Green soul exceeds its capacity in heaven, try to create more Green buildings in Heaven to increase capacity
+    if (!TryCreateHouse(PlaneType::Heaven, type))
+    {
+      // TryCreateHouse function returns False if no space for new structure is found
+      // set Green souls to full in heaven
+      populationManager->SetZoneFull(PlaneType::Heaven, type, true);
+    }
+  }
+}
+```
+In the code above, GetZoneFull is used to check if there is any space to create more Green buildings in heaven. The reason why this function exist is to prevent the system from constantly calling the TryCreateHouse function, which uses the FindEmpty2x2TileOfType function from the Tilemap to try and find an empty 2x2 Green Tile, which loops through every single Tiles within the Tilemap. Hence, if the TryCreateHouse function could not find a suitable spot, it will return False and sets the Green zone in heaven to full, preventing it from being called again until more Green zones are built on the Tilemap.  
+
+## Building Evolution
+Building structures have additional functionality within them, this functionality is called evolving. 
+The structures will get an efficiency value of the tile it is situated on by getting it's vibe value and research-and-development value [efficiency = (vibe+rad)/2]. Then with this efficiency value if it is above 75% it will evolve, if below 25% it will devolve. Evolving and devolving will increase or decrease the level of the building, making it hold a higher capacity, which increases the rate of money for the economy.
