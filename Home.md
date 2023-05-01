@@ -60,12 +60,11 @@ This is a list of all pages demonstrating the game design documentation of our p
 - UI - (Button, Window, Popups, Purchase Interface, Main Panel)
 
 **Elvin Nicholson:**
-- Building
+- Building System, Tile map, and Planes
+- Population System (Gates, Fate structures, Angels and Demons)
 - Camera
-- Population
-- Level Editor Ancillary
-- Structure Editor Ancillary
-- Tile map
+- Ancillary Software (Base application, Structure Editor)
+- Asset Pipeline (Texture Management System, JSON files)
 
 **Sebastien Llewellyn:**
 - Audio - (Sound)
