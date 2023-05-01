@@ -83,7 +83,7 @@ tilemap->SetTile(tilePosition, ZoneType::Green);
 // This function will set the Tile at the given tilePosition to the Green ZoneType
 // If the given tilePosition is out of bounds, the function will return False
 // If the current ZoneType of the Tile cannot be replaced, the function will return False
-// If there are no Road ZoneTypes in a 3 tile radius around the given tilePosition, a virtues/sins ZoneType will be converted to their inactive counterpart
+// If there are no ZoneType::Road in a 3 tile radius around the given tilePosition, a virtues/sins ZoneType will be converted to their inactive counterpart
 
 // Changing the ZoneType of a box area from the given starting and ending point
 BuildingManager* buildingManager;
