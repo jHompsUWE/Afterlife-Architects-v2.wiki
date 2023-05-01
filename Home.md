@@ -47,6 +47,7 @@ This is a list of all pages demonstrating the game design documentation of our p
 - UI - (Graph view, Soul view, Macro manager, advisors, Audio settings, Slider)
 - Vibes
 
+
 **Simone Farinelli:**
 - FSM
 - DataManager
@@ -58,9 +59,11 @@ This is a list of all pages demonstrating the game design documentation of our p
 - Controller Support
 - Arcade / Vanilla Machine Build
 
+
 **Scott Knapp:**
 - FSM
 - UI - (Button, Window, Popups, Purchase Interface, Main Panel)
+
 
 **Elvin Nicholson:**
 - Building System, Tile map, and Planes
@@ -68,6 +71,7 @@ This is a list of all pages demonstrating the game design documentation of our p
 - Camera
 - Ancillary Software (Base application, Structure Editor)
 - Asset Pipeline (Texture Management System, JSON files)
+
 
 **Sebastien Llewellyn:**
 - Audio - (Sound)
