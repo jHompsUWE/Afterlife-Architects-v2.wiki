@@ -1,5 +1,6 @@
 ## Introduction
-The Building System covers various components that supports the creation and management of both Heaven and Hell within the Afterlife game. This system is made out of various components such as:
+The Building System covers various components that supports the creation and management of both heaven and hell within the Afterlife game. This system is made out of various components such as:
+* VBGO
 * Tilemap
 * Vibe Tilemap
 * Building Manager
@@ -44,3 +45,78 @@ quad->Draw(drawData);
 The code showcased above is used throughout the entire Building System to render a 2D sprite onto a 3D world.  
 
 ## Tilemap
+A Tilemap essentially the ground that a structure can be built on. It contains a 2D vector of Tiles; which is a version of the VBQuad designed specifically for the Tilemap. The main difference between a VBQuad and a Tile is its ability to take in the enum ZoneType and change its appearance and properties based on its type.  
+The following ZoneTypes exists within the game:
+* Void (Empty Tile)
+* Green (Envy in hell, Contentment in heaven)
+* Yellow (Avarice in hell, Charity in heaven)
+* Orange (Gluttony in hell, Temperance in heaven)
+* Brown (Sloth in hell, Diligence in heaven)
+* Purple (Lust in hell, Chastity in heaven)
+* Red (Wrath in hell, Peacefulness in heaven)
+* Blue (Pride in hell, Humility in heaven)
+* Inactive_Green
+* Inactive_Yellow
+* Inactive_Orange
+* Inactive_Brown
+* Inactive_Purple
+* Inactive_Red
+* Inactive_Blue
+* Structure (signifies that this Tile is occupied by a structure)
+* Rock (signifies that this Tile is occupied by a Rock, cannot be destroyed)
+* Water (heaven, cannot be destroyed)
+* Lava (hell, cannot be destroyed)
+* Karma_Tracks
+* Karma_Anchor (cannot be destroyed)
+* Vibe (used for the Vibe system)
+* Road (used to connect gates to the virtues and sins Tiles)
+
+These ZoneTypes are used to easily identify whether a tile is occupied or not, and the Tilemap interacts differently based on the ZoneType of a Tile.  
+
+The ZoneType of a Tile within the Tilemap can be manipulated as seen in the example below:
+```cpp
+Tilemap* tilemap;
+
+// Setting the ZoneType of the a single Tile
+Vector3 tilePosition = Vector3(10, 0, 10);
+tilemap->SetTile(tilePosition, ZoneType::Green);
+// This function will set the Tile at the given tilePosition to the Green ZoneType
+// If the given tilePosition is out of bounds, the function will return False
+// If the current ZoneType of the Tile cannot be replaced, the function will return False
+// If there are no Road ZoneTypes in a 3 tile radius around the given tilePosition, a virtues/sins ZoneType will be converted to their inactive counterpart
+
+// Changing the ZoneType of a box area from the given starting and ending point
+BuildingManager* buildingManager;
+VibeTilemap* vibeTilemap;
+Vector3 startPoint;
+Vector3 endPoint;
+tilemap->BoxFill(buildingManager, vibeTilemap, ZoneType::Red, startPoint, endPoint);
+// This function will call the SetTile function on all the Tiles contained within a box area from the startPoint to the endPoint
+// If there is a structure that is occupying a Tile included in the BoxFill area, this structure will be destroyed
+// If a structure is destroyed, the VibeTilemap will reflect this change by reverting the effects of the destroyed structure on the Vibe system
+```
+In the Afterlife game, the BoxFill function is called when the player selects one of the virtues/sins ZoneType and drags the mouse over the area to be affected. The system will record the position of where the mouse is pressed and released, and use them as the starting and ending point for the BoxFill function. This function is also used whenever a structure is created by the BuildingSystem, as the Tilemap will have iterate through the Tiles to be occupied by the structure and check if they can be replaced, and replace it to the Structure ZoneType if possible.  
+
+The Tilemap class can also find a ZoneType which occupies a 1x1 or 2x2 Tile space within itself and return the position of one of the corner. This function is used to find a valid spot for the fate structures (buildings which occupies a specific virtues/sins) when the population exceeds its capacity. An example of this function being used can be seen below:
+```cpp
+// Population exceeds capacity, try to create a 2x2 building
+Vector3 validTile = tilemap->FindEmpty2x2TileOfType(ZoneType::Blue);
+// If a valid tile is found, the function will return a Vector3 with Y = 0.
+if (validTile.y == 0)
+{
+  // A valid tile is found
+  // Create a 2x2 building on validTile
+  buildingManager->CreateStructure(StructureType::Buidling_Blue_T2, validTile);
+}
+else
+{
+  // No valid tile is found, try to create a 1x1 building instead
+  validTile = tilemap->FindEmpty1x1TileOfType(ZoneType::Blue);
+  if (validTile.y == 0)
+  {
+    // A valid tile is found
+    // Create a 1xx1 building on validTile
+    buildingManager->CreateStructure(StructureType::Buidling_Blue_T1, validTile);
+  }
+}
+```
