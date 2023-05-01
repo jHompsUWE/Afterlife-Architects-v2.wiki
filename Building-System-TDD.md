@@ -3,8 +3,8 @@ The Building System covers various components that supports the creation and man
 * [VBQuad](#vbquad)
 * [Tilemap](#tilemap)
 * Vibe Tilemap
-* Building Manager
-* Population Manager  
+* [Building Manager](#building-manager)
+* [Population Manager](#population-manager)
 
 All of these components are part of the Building System so other systems such as the UI can interact with it easier.  
 
@@ -46,6 +46,7 @@ The code showcased above is used throughout the entire Building System to render
 
 ## Tilemap
 A Tilemap essentially the ground that a structure can be built on. It contains a 2D vector of Tiles; which is a version of the VBQuad designed specifically for the Tilemap. The main difference between a VBQuad and a Tile is its ability to take in the enum ZoneType and change its appearance and properties based on its type.  
+
 The following ZoneTypes exists within the game:
 * Void (Empty Tile)
 * Green (Envy in hell, Contentment in heaven)
@@ -120,3 +121,38 @@ else
   }
 }
 ```
+
+## Building Manager
+The Building Manager is the system responsible for the creation and destruction of all the structures within the Afterlife game. Structures within the game all inherits from a common class; the StructureSprite class. The StructureSprite inherits from a VBQuad, but is angled directly at the camera to create an fit the isometric textures of a structure with the Tilemap. Since all the structures inherit from a common class, they are able to be stored in a vector of StructureSprites within the Building Manager.  
+The creation of a structure is very simple, only requiring the StructureType of the structure to be built and its position within the Tilemap.
+```cpp
+BuildingManager* buildingManager;
+
+// Creating a Gate structure
+Vector3 structurePos = Vector3(10, 0, 5);
+buildingManager->CreateStructure(StructureType::Gate_T1, structurePos);
+```
+The code above will create a tier 1 Gate at the given position. The structure parameters such as its size, cost, soul generation rate and textures are handled internally by the Building Manager by retrieving the relevant information from a parsed JSON file and a texture management system. The function will also apply changes to the Vibe System based on the StructureType.  
+
+The following structures exists within the game:
+* Tier 1 and 2 of all the virtues/sins Buildings
+* Tier 1 and 2 Banks
+* Tier 1, 2 and 3 Gates
+* Karma Anchors
+* Karma Portal
+* Tier 1 and 2 Karma Stations
+* Karma Track
+* 3 different variants of Rocks
+* Tier 1 and 2 Topias
+* Tier 1, 2 and 3 Training Centers  
+
+The Building Manager can also destroy a structure on a given position by calling the following function:
+```cpp
+BuildingManager* buildingManager;
+
+// Destroy structure at structurePos
+Vector3 structurePos = Vector3(10, 0, 5);
+buildingManager->DestroyStructure(structurePos);
+```
+
+## Population Manager
