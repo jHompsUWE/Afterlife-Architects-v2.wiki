@@ -1,12 +1,43 @@
-# Building System
+## Introduction
+The Building System covers various components that supports the creation and management of both Heaven and Hell within the Afterlife game. This system is made out of various components such as:
+* Tilemap
+* Vibe Tilemap
+* Building Manager
+* Population Manager  
 
-## Structures
+All of these components are part of the Building System so other systems such as the UI can interact with it easier.  
 
-### Building Structure - [Oscar Wilkinson]
+## VBQuad (Vertex Based Quad)
+The VBQuad game object is responsible for rendering everything within the 3D game world. It is a Vertex Based Quad that can display a texture and a color. The VBQuad class inherits from the VBGO class, which is part of the Scarle Engine.  
 
-Building structures have additional functionality within them, this functionality is called evolving. 
-The structures will get an efficiency value of the tile it is situated on by getting it's vibe value and research-and-development value [efficiency = (vibe+rad)/2]. Then with this efficiency value if it is above 75% it will evolve, if below 25% it will devolve. Evolving and devolving will increase or decrease the level of the building, making it hold a higher capacity, which increases the rate of money for the economy.
+A VBQuad object can be created by giving it a pointer to ID3D11Device and its dimensions as demonstrated below:
+```cpp
+VBQuad* quad = nullptr;
+ID3D11Device* gameDevice;
+float width = 5;
+float height = 5;
 
-[<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
-***
-Worked on by Elvin Nicholson
+// Calling the constructor of the VBQuad
+quad = new VBQuad(gameDevice, width, height);
+```
+Once it has been constructed, the textures, colors and position of the VBQuad can be changed and rendered onto the screen.
+```cpp
+VBQuad* quad;
+
+// Changing the texture of quad
+ID3D11ShaderResourceView* texture;
+quad->SetTexture(texture);
+
+// Changing the color of quad
+Color color = Color(0, 0, 0);
+quad->SetColor(color);
+
+// Changing the position of quad
+Vector3 pos = Vector3(5, 0, 5);
+quad->SetPos(pos);
+quad->UpdateWorldMatrix();
+
+// Drawing the quad
+DrawData* drawData;
+quad->Draw(drawData);
+```
