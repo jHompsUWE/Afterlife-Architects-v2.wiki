@@ -1,6 +1,6 @@
 ## Introduction
 The Building System covers various components that supports the creation and management of both heaven and hell within the Afterlife game. This system is made out of various components such as:
-* [VBGO](#vbquad)
+* [VBQuad](#vbquad)
 * [Tilemap](#tilemap)
 * Vibe Tilemap
 * Building Manager
