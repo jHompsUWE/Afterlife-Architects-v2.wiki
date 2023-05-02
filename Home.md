@@ -34,8 +34,6 @@ This is a list of all pages demonstrating the technical design documentation of 
 ## GDD
 This is a list of all pages demonstrating the game design documentation of our project.
 - [Audio](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-GDD)
-- [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System-GDD)
-- [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera-GDD)
 - [Economy](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Economy-GDD)
 - [Reincarnation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Reincarnation-System-GDD)
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface-GDD)
