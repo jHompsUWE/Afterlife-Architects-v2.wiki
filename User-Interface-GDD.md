@@ -1,12 +1,12 @@
 # User Interface
 
-UI docs here
+The User Interface systems that required changes or visual involvement:
 
-- [Graph View](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Graphview-GDD)
-- [Macro Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Macro-Manager-GDD)
+- Graph View
+- Macro Manager
 - [Remote Panel](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Remote-Panel-GDD)
-- [Slider](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Slider-GDD)
-- [Soul View](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Soul-View-System-GDD)
+- Slider
+- Soul View
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 
