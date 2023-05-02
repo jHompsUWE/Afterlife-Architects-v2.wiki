@@ -1,6 +1,4 @@
-### World Generation
-
-# Perlin Noise Generator
+# Overview
 
 This documentation provides a detailed explanation of the Perlin Noise Generator implemented in C++. The Perlin Noise algorithm is widely used in procedural content generation, such as terrain and texture generation, due to its organic appearance and computational efficiency.
 
