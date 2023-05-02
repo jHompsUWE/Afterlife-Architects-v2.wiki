@@ -22,8 +22,6 @@ This is a list of all pages demonstrating the technical design documentation of 
 - [Reincarnation System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Reincarnation-System-TDD)
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface-TDD)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System-TDD)
-
-## Here temporarely for simon's ease of use
 - [FSM](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/FSM-TDD)
 - [Data Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Data-Manager-TDD)
 - [Event Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Event-Manager-TDD)
