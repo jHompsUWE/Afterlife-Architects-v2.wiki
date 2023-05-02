@@ -1,14 +1,10 @@
-### Data Manager
-
-# DataManager Singleton Class Documentation
-
 ## Overview
 
-The DataManager singleton class provides access to the main DirectX components and data structures used throughout the application. The purpose of this class is to have a centralized location for managing these components and making them accessible from different parts of the codebase. This documentation will cover the class definition, usage, and code examples.
+The DataManager singleton class provides access to the main DirectX components and data structures used throughout the application. The purpose of this class is to have a centralized location for managing these components and making them accessible from different parts of the codebase.
 
 ## Class Definition
 
-The DataManager class is defined in the DataManager.hpp file, which should be included in any file that requires access to the DirectX components or data structures managed by the DataManager.
+The DataManager class is defined in the DataManager.h file, which should be included in any file that requires access to the DirectX components or data structures managed by the DataManager.
 
 ### Class Members
 
@@ -44,7 +40,9 @@ The DataManager class provides the following public methods:
 
 ### Initialization
 
-To initialize the DataManager, you need to call the `PopulatePointers()` method with the appropriate parameters. This should be done once during the initialization phase of your application. Here's an example of how to do this:
+Initialization of the Data Manager is done by calling the `PopulatePointers()` method with the appropriate parameters. This is done once at the start of  the application inside Afterlife.cpp.
+
+Following is an example of how the method should be called to successfully initialize DataManager.
 
 ```cpp
 // Example initialization code
@@ -54,7 +52,7 @@ DataManager::Get().PopulatePointers(aspectRatio, &window, &windowWidth, &windowH
 
 ### Accessing Components and Data Structures
 
-You can access the DirectX components and data structures managed by the DataManager by calling the corresponding static getter methods. Here are some examples:
+Accessing the DirectX components and data structures managed by the DataManager is done by calling the corresponding static getter methods:
 
 ```cpp
 // Get the aspect ratio
@@ -89,7 +87,7 @@ IEffectFactory* effectFactory = DataManager::GetEF();
 
 ## Example Usage
 
-Consider a situation where you want to create a new DirectX object using the device and context managed by the DataManager. The following example demonstrates how to create a `SimpleMath::Vector3` object representing the camera position and update the camera's position using the `game_data` pointer:
+In the following scenario, a new DirectX object needs to be created using the device and context managed by the DataManager. An example is shown below to illustrate how a Vector3 inside GameData can be edited and updated using the game_data pointer.
 
 ```cpp
 #include "DataManager.hpp"
@@ -104,18 +102,18 @@ void UpdateCameraPosition()
     // Get the GameData instance from DataManager
     GameData* gameData = DataManager::GetGD();
 
-    // Calculate the new camera position
-    Vector3 cameraPosition = gameData->camera.GetPosition();
-    cameraPosition.x += 0.1f;
+    // populates the Vector3 with a position
+    Vector3 _position = gameData->position;
+    _position.x += 0.1f;
 
-    // Update the camera position in the GameData instance
-    gameData->camera.SetPosition(cameraPosition);
+    // Updates the position vector
+    gameData->position = _position;
 }
 ```
 
-In this example, we include the `DataManager.hpp` file and use the `DataManager::GetGD()` method to get a pointer to the `GameData` instance. Then, we calculate the new camera position and update it in the `GameData` instance.
+In this example, the DataManager.hpp file is included, and the DataManager::GetGD() method is utilized to obtain a pointer to the GameData instance. Subsequently, the position variable inside GameData is updated.
 
-By using the DataManager singleton, we can easily access the required data structures and components without having to pass them around as function parameters or having multiple instances of these components in the application.
+The DataManager singleton can be utilized to facilitate access to the required data structures and components in the application without the need for passing them around as function parameters or having multiple instances of these components.
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 
