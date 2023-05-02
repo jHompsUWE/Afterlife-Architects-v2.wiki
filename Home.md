@@ -16,6 +16,7 @@ This is a list of all pages demonstrating the technical design documentation of 
 - [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System-TDD)
 - [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-TDD)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System-TDD)
+- [Texture Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Texture-Manager-TDD)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera-TDD)
 - [Economy](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Economy-TDD)
 - [Population Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Population-Manager-TDD)
