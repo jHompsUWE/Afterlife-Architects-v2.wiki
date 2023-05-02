@@ -109,4 +109,4 @@ The `GameOver` class inherits from `StateTemplate` and represents the game over 
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
-Worked on by __
+Worked on by Simone Farinelli and Scott Knapp
