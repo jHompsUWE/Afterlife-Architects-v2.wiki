@@ -1,6 +1,7 @@
 ## Overview
 
-The `PlaneAssembler` class is responsible for generating 2D terrains or planes, composed of tiles with different types, such as rocks, rivers, and resurrect stations. The terrain generation is based on Perlin noise, which produces natural-looking terrains. The class is a singleton, meaning there is only one instance of this class during the runtime of the application.
+World Generation is done via the `PlaneAssembler` class.
+This class is responsible for generating 2D terrains specifically crafted for this project, with tiles with different types, such as rocks, rivers, and resurrect stations. The terrain generation is based on Perlin noise, which produces natural-looking terrains.
 
 ## Main Methods
 
@@ -52,7 +53,7 @@ This method generates a terrain based on Perlin noise and other algorithms. It i
 std::deque<Vector2> GenerateRivers(AStarPathfinding& pathfinding, std::mt19937_64& prng, int n_of_rivers)
 ```
 
-The `GenerateRivers` function generates a series of rivers on the plane. The number of rivers to generate is specified by the `n_of_rivers` parameter. The function uses the AStarPathfinding object reference `pathfinding` and the Mersenne Twister 64-bit pseudo-random number generator `prng` to create the river paths.
+The `GenerateRivers` function generates a series of rivers on the plane. The number of rivers to generate is specified by the `n_of_rivers` parameter. The function uses the AStarPathfinding to create the river paths.
 
 # Following is a deep dive in how rivers are generated
 
@@ -67,8 +68,6 @@ The `GenerateRivers` function generates a series of rivers on the plane. The num
 9. All river points are then added to the `all_river_points` vector.
 
 After generating the rivers, the function returns the `river_path` deque containing the generated river paths.
-
-This class provides a powerful and flexible way to generate realistic and diverse terrain maps for various applications. By combining Perlin noise, A* pathfinding, and other procedural generation techniques, it creates complex and interesting landscapes for each plane.
 
 ### Example Usage
 
