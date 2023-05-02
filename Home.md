@@ -26,7 +26,7 @@ This is a list of all pages demonstrating the technical design documentation of 
 - [Data Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Data-Manager-TDD)
 - [Event Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Event-Manager-TDD)
 - [Input Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Input-Manager-TDD)
-- [Heirarchy Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Heirarchy-Manager-TDD)
+- [Hierarchy Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Heirarchy-Manager-TDD)
 - [A* PathFinding](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/AStar-Pathfinding-TDD)
 - [Perlin Noise Generator](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Perlin-Noise-TDD)
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation-TDD)
