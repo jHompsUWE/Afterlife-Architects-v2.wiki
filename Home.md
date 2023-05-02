@@ -19,7 +19,6 @@ This is a list of all pages demonstrating the technical design documentation of 
 - [Texture Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Texture-Manager-TDD)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera-TDD)
 - [Economy](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Economy-TDD)
-- [Population Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Population-Manager-TDD)
 - [Reincarnation System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Reincarnation-System-TDD)
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface-TDD)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System-TDD)
