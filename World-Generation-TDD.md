@@ -46,13 +46,15 @@ std::vector<std::vector<int>>* GenerateTerrain(int seed)
 
 This method generates a terrain based on Perlin noise and other algorithms. It initializes the terrain map, populates it with rocks, generates rivers, adds a river border, and places resurrect stations. If the generated terrain is valid, it returns a pointer to the terrain map. Otherwise, it returns a nullptr.
 
-#### GenerateRivers
+#### PlaneAssembler::GenerateRivers
 
 ```cpp
 std::deque<Vector2> GenerateRivers(AStarPathfinding& pathfinding, std::mt19937_64& prng, int n_of_rivers)
 ```
 
 The `GenerateRivers` function generates a series of rivers on the plane. The number of rivers to generate is specified by the `n_of_rivers` parameter. The function uses the AStarPathfinding object reference `pathfinding` and the Mersenne Twister 64-bit pseudo-random number generator `prng` to create the river paths.
+
+# Following is a deep dive in how rivers are generated
 
 1. The function initializes a `river_path` deque and an `all_river_points` vector to store the river paths and points, respectively.
 2. For each river (`n_of_rivers`), the function generates a series of `river_points` (controlled by the `river_nodes` member variable) that will be used as waypoints for the rivers. The first point of each river is created at a random y-axis position along the left edge of the map.
@@ -66,29 +68,7 @@ The `GenerateRivers` function generates a series of rivers on the plane. The num
 
 After generating the rivers, the function returns the `river_path` deque containing the generated river paths.
 
-### Private Member Variables
-
-The `PlaneAssembler` class has several private member variables to store and configure the plane generation process:
-
-1. `success` (bool): Indicates whether the plane generation process is successful.
-2. `terrain_map` (std::vector<std::vector<int>>): Stores the generated terrain map.
-3. `map_width` (int): The width of the generated map.
-4. `map_height` (int): The height of the generated map.
-5. `octaves` (int): The number of octaves for the Perlin noise algorithm.
-6. `map_scale` (float): The scale of the generated map.
-7. `map_filter` (float): The noise filter for the map generation.
-8. `persistance` (float): The persistence value for the Perlin noise algorithm.
-9. `lacunarity` (float): The lacunarity value for the Perlin noise algorithm.
-10. `offset` (Vector2): The offset value for the Perlin noise algorithm.
-11. `river_nodes` (int): The number of river nodes for generating the river paths.
-12. `river_offset` (int): The offset between rivers.
-13. `side_rivers_toggle` (bool): Determines whether secondary rivers are enabled.
-14. `side_rivers` (int): The number of secondary rivers.
-15. `side_river_nodes` (int): The number of nodes for secondary rivers.
-16. `resurrect_station` (int): The number of resurrect stations on the map.
-17. `res_seed` (int): The seed for generating the resurrect stations.
-
-This concludes the technical design documentation for the `PlaneAssembler` class. This class provides a powerful and flexible way to generate realistic and diverse terrain maps for various applications. By combining Perlin noise, A* pathfinding, and other procedural generation techniques, it creates complex and interesting landscapes, including hills, mountains, forests, and rivers.
+This class provides a powerful and flexible way to generate realistic and diverse terrain maps for various applications. By combining Perlin noise, A* pathfinding, and other procedural generation techniques, it creates complex and interesting landscapes for each plane.
 
 ### Example Usage
 
@@ -111,22 +91,20 @@ int main()
         // Retrieve the generated terrain map
         std::vector<std::vector<int>> terrain_map = planeAssembler.GetTerrainMap();
 
-        // Process the terrain map, e.g., render it on screen or save it as an image file
-        // ...
+        // Do something with the terrain
     }
     else
     {
-        // Handle the failure, e.g., log an error message or retry with different parameters
-        // ...
+        // Generation has failed
     }
 
     return 0;
 }
 ```
 
-In this example, the `PlaneAssembler` is initialized with a specific set of parameters to generate a 512x512 terrain map. The `GeneratePlane` function is called to generate the map, and the success of the operation is checked with the `IsSuccess` function. If the generation is successful, the terrain map is retrieved using the `GetTerrainMap` function and can be further processed, such as rendering it on screen or saving it as an image file.
-
-By adjusting the parameters of the `PlaneAssembler` constructor, you can create a wide variety of terrain maps to suit your needs. This class can be easily integrated into game engines, simulations, or other applications that require procedural terrain generation.
+In this example, the `PlaneAssembler` is initialized with a specific set of parameters to generate a 512x512 terrain map. 
+The `GeneratePlane` function is called to generate the map, and the success of the operation is checked with the `IsSuccess` function. 
+If the generation is successful, the terrain map is retrieved using the `GetTerrainMap` function and can be further processed.
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
