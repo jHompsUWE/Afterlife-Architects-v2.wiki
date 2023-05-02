@@ -55,7 +55,7 @@ This function resets the game state, returning it to its initial state.
 
 This function is called when the UI is resized, notifiying all the UI elements in the game state to resize accordingly.
 
-## FSM
+## Implementation
 
 The `FSM` class is the main game Finite State Machine. It inherits from `EventReceiver` and has the following functions:
 
