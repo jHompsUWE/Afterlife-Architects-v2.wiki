@@ -36,7 +36,6 @@ This is a list of all pages demonstrating the technical design documentation of 
 
 ## GDD
 This is a list of all pages demonstrating the game design documentation of our project.
-- [Advisor System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Advisor-System-GDD)
 - [Audio](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-GDD)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System-GDD)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera-GDD)
