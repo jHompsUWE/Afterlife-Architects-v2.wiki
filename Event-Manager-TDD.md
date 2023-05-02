@@ -199,27 +199,35 @@ template <typename T, typename... Payload>
 void RemoveReceiver(EventReceiver* receiver, const T& type, const Payload&... types);
 ```
 
-### SetEventData() and SetEventDataIterative()
+## SetEventData() and SetEventDataIterative()
 
 These two functions work together to set the data for an event. The `SetEventData()` function creates an event with the specified type and delay, then calls the `SetEventDataIterative()` function to populate the event with the provided data.
 
-`SetEventData()`:
+### SetEventData()
 
 ```cpp
 template<typename... Payload>
 void SetEventData(const EventType& type, const float& delay, const Payload&... args);
 ```
 
-`SetEventDataIterative()`:
+`SetEventData()` first creates an event object with the specified type and delay and adds it to the `event_list`. Then, it calculates the `byte_offset` to access the union data in the event object. After that, it calls `SetEventDataIterative()` to start the data population process, passing the newly created event, the `byte_offset`, and the data arguments. If there is an error during the population process, a `std::length_error` exception is caught and its message is printed.
+
+### SetEventDataIterative()
 
 ```cpp
 template<typename T, typename... Payload>
 void SetEventDataIterative(Event& event, size_t& byte_offset, const T& arg, const Payload&... args);
 ```
 
-`SetEventData()` first creates an event object with the specified type and delay and adds it to the event list. Then, it calculates the byte offset to access the union data in the event object. After that, it calls `SetEventDataIterative()` to start the data population process.
+`SetEventDataIterative()` is a recursive function that iterates through the provided data arguments and inserts them into the event object at the appropriate `byte_offsets`. It first checks if adding the current argument would exceed the memory size of the event. If so, it throws a `std::length_error` exception, stopping the data insertion process.
 
-`SetEventDataIterative()` is a recursive function that iterates through the provided data arguments and inserts them into the event object at the appropriate byte offsets. It handles different data types, such as char arrays (strings) and other types, appropriately. If the memory size of the event is about to be exceeded, it throws a `std::length_error` exception, stopping the data insertion process.
+Depending on the type of the current argument, it handles the data insertion differently:
+
+1. For char arrays (strings), it checks the maximum allowed string size and copies the string to the event object, truncating any part that does not fit. It then increases the `byte_offset` by the size of the char array declaration.
+
+2. For other data types, it casts the memory location offset by the `byte_offset` as a pointer of the type to be inserted and moves the data inside. If the size of the data type is less than 4 bytes, it offsets the `byte_offset` by 4 bytes (a memory cell size) to prevent memory shifting and undefined behavior. Otherwise, it offsets the `byte_offset` by the size of the data type.
+
+Finally, if there are more data arguments to process, it calls itself recursively with the remaining data arguments.
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 
