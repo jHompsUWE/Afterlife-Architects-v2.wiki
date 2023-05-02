@@ -22,31 +22,214 @@ The `EventReceiver` class is an abstract base class that must be inherited by an
 
 The `EventManager` is a singleton class that manages the subscription, unsubscription, and dispatching of events to the appropriate event receivers. It stores events in a list and handles their dispatching in the order they were generated. It also provides methods for generating events and managing event receivers' subscription to specific event types or all events.
 
-Here is a brief description of some of the main methods in the `EventManager` class:
+## Methods
 
-### Get()
+### Get
 
-This static method returns the singleton instance of the `EventManager`.
+The `Get` method returns the singleton instance of the Event Manager. This method is used to access the Event Manager's methods.
 
-### GenerateEventSt() and GenerateEventWithDelaySt()
+```cpp
+EventManager& EventManager::Get()
+{
+    static EventManager instance;
+    return instance;
+}
+```
 
-These static methods generate events and optionally apply a delay before they are fired. They are templated to accept any number of payload arguments, which are passed to the `SetEventData()` method to be inserted into the event.
+### AddEventReceiver
 
-### AddEventReceiver() and RemoveEventReceiver()
+The `AddEventReceiver` method is used to subscribe a receiver to listen for events. This method takes two parameters:
 
-These static methods are used to subscribe and unsubscribe an event receiver from listening to specific events or all events. They are templated to accept any number of event types as arguments.
+- `priority`: A boolean value that indicates if the receiver should be added to the priority list.
+- `receiver`: A pointer to the `EventReceiver` object that will receive the events.
 
-### IncreaseReceiverPrioritySt() and DecreaseReceiverPrioritySt()
+```cpp
+void EventManager::AddEventReceiver(const bool& priority, EventReceiver* receiver)
+{
+    Get().AddReceiver(priority, receiver);
+}
+```
 
-These static methods are used to increase or decrease the priority of a specific event receiver in the list of receivers. A higher priority receiver will receive events before lower priority receivers.
+### RemoveEventReceiver
 
-### LateUpdate()
+The `RemoveEventReceiver` method is used to unsubscribe a receiver from listening to any events. It takes one parameter:
 
-This method runs the update function of the `EventManager`, which dispatches events to their respective event receivers.
+- `receiver`: A pointer to the `EventReceiver` object to be removed.
 
-### DispatchEvents()
+```cpp
+void EventManager::RemoveEventReceiver(EventReceiver* receiver)
+{
+    Get().RemoveReceiver(receiver);
+}
+```
 
-This method routes events to each of the subscribed event receivers. It checks the event type and ensures that only the receivers that have subscribed to the specific event type receive the event.
+### IncreaseReceiverPrioritySt
+
+The `IncreaseReceiverPrioritySt` method is used to increase the priority of a receiver. Receivers with higher priority will receive events before receivers with lower priority. This method takes one parameter:
+
+- `receiver`: A pointer to the `EventReceiver` object whose priority should be increased.
+
+```cpp
+void EventManager::IncreaseReceiverPrioritySt(EventReceiver* receiver)
+{
+    Get().IncreaseReceiverPriority(receiver);
+}
+```
+
+### DecreaseReceiverPrioritySt
+
+The `DecreaseReceiverPrioritySt` method is used to decrease the priority of a receiver. Receivers with lower priority will receive events after receivers with higher priority. This method takes one parameter:
+
+- `receiver`: A pointer to the `EventReceiver` object whose priority should be decreased.
+
+```cpp
+void EventManager::DecreaseReceiverPrioritySt(EventReceiver* receiver)
+{
+    Get().DecreaseReceiverPriority(receiver);
+}
+```
+
+### GetEventListSt
+
+The `GetEventListSt` method returns a reference to the list of events stored in the Event Manager. This method can be used to inspect or modify the list of events.
+
+```cpp
+std::vector<Event>& EventManager::GetEventListSt()
+{
+    return Get().event_list;
+}
+```
+
+### FlushEventListSt
+
+The `FlushEventListSt` method clears the list of events stored in the Event Manager. This can be useful when you need to reset the state of the Event Manager.
+
+```cpp
+void EventManager::FlushEventListSt()
+{
+    Get().event_list.clear();
+}
+```
+
+### IsCursorInsideUi
+
+The `IsCursorInsideUi` method returns a boolean value indicating whether the cursor is inside a UI window.
+
+```cpp
+const bool& EventManager::IsCursorInsideUi()
+{
+    return Get().inside_ui;
+}
+```
+
+### LateUpdate
+
+The `LateUpdate` method is called during the update phase of the application to check if the cursor is inside any UI elements. It updates the `inside_ui` flag accordingly.
+
+```cpp
+void EventManager::LateUpdate()
+{
+    // Implementation details...
+}
+```
+
+### DispatchEvents
+
+The `DispatchEvents` method is responsible for routing events to their respective receivers. It performs type checking to ensure that only the receivers that have subscribed to a specific event type receive the corresponding events.
+
+```cpp
+void EventManager::DispatchEvents()
+{
+    // Implementation details...
+}
+```
+
+### AddReceiver
+
+The `AddReceiver` method is used to subscribe a receiver to every event type available. It takes two parameters:
+
+- `priority`: A boolean value that indicates if the receiver should be added to the priority list.
+- `receiver`: A pointer to the `EventReceiver` object that will receive the events.
+
+```cpp
+void EventManager::AddReceiver(const bool& priority, EventReceiver* receiver)
+{
+    // Implementation details...
+}
+```
+
+### RemoveReceiver
+
+The `RemoveReceiver` method is used to fully unsubscribe a receiver from listening to any events. It takes one parameter:
+
+- `receiver`: A pointer to the `EventReceiver` object to be removed.
+
+```cpp
+void EventManager::RemoveReceiver(EventReceiver* receiver)
+{
+    // Implementation details...
+}
+```
+
+### IncreaseReceiverPriority
+
+The `IncreaseReceiverPriority` method is used to move the specified receiver to the front of the receivers queue, effectively increasing its priority. It takes one parameter:
+
+- `receiver`: A pointer to the `EventReceiver` object whose priority should be increased.
+
+```cpp
+void EventManager::IncreaseReceiverPriority(EventReceiver* receiver)
+{
+    // Implementation details...
+}
+```
+
+### DecreaseReceiverPriority
+
+The `DecreaseReceiverPriority` method is used to move the specified receiver to the back of the receivers queue, effectively decreasing its priority. It takes one parameter:
+
+- `receiver`: A pointer to the `EventReceiver` object whose priority should be decreased.
+
+```cpp
+void EventManager::DecreaseReceiverPriority(EventReceiver* receiver)
+{
+    // Implementation details...
+}
+```
+
+## Example Usage
+
+Here is an example of how to use the Event Manager to add and remove event receivers:
+
+```cpp
+#include "EventManager.h"
+
+class MyReceiver : public EventReceiver
+{
+    // Implementation of MyReceiver...
+};
+
+int main()
+{
+    // Create a new receiver object
+    MyReceiver* myReceiver = new MyReceiver();
+
+    // Add the receiver to the Event Manager with priority
+    EventManager::AddEventReceiver(true, myReceiver);
+
+    // Remove the receiver from the Event Manager
+    EventManager::RemoveEventReceiver(myReceiver);
+
+    // Clean up
+    delete myReceiver;
+
+    return 0;
+}
+```
+
+This example demonstrates how to add a receiver with priority, meaning it will receive events before non-priority receivers. The receiver is then removed from the Event Manager when it is no longer needed.
+
+In conclusion, the Event Manager provides a flexible and efficient way to manage event-driven communication between different parts of an application. By understanding how to use its methods, developers can create responsive and interactive applications that are easy to maintain and extend.
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 
