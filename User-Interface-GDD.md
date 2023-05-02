@@ -8,6 +8,22 @@ The User Interface systems that required changes or visual involvement:
 - Slider
 - Soul View
 
+## Graph View
+
+Graph view
+
+## Macro Manager
+
+Macro Manager
+
+## Slider
+
+Slider
+
+## Soul View
+
+Soul View
+
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 
 ***
