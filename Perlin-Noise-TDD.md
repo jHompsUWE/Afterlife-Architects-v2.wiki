@@ -1,9 +1,3 @@
-# Overview
-
-This documentation provides a detailed explanation of the Perlin Noise Generator implemented in C++. The Perlin Noise algorithm is widely used in procedural content generation, such as terrain and texture generation, due to its organic appearance and computational efficiency.
-
-## Table of Contents
-
 1. [Overview](#overview)
 2. [Class Definition](#class-definition)
 3. [Constructor](#constructor)
@@ -13,7 +7,7 @@ This documentation provides a detailed explanation of the Perlin Noise Generator
 
 ## Overview
 
-The Perlin Noise Generator class is designed to generate 2D Perlin Noise using a permutation table and a set of gradient vectors. The algorithm uses interpolation and a fade function to create a smooth, continuous noise.
+This Perlin Noise Generator class is designed to generate 2D Perlin Noise using a permutation table and a set of gradient vectors. The algorithm uses interpolation and a fade function to create a smooth, continuous noise.
 
 ## Class Definition
 
@@ -50,7 +44,8 @@ Lastly, an integer array `p` of size 512 is used to store the permutation table.
 
 ## Constructor
 
-The constructor, `PerlinNoise(unsigned int seed = 0)`, initializes the permutation table and shuffles it based on the seed value. The seed value allows for the noise to be reproduced with the same appearance.
+The constructor, `PerlinNoise(unsigned int seed = 0)`, initializes the permutation table and shuffles it based on the seed value. 
+The seed value allows for the noise to be reproduced with the same appearance.
 
 ```cpp
 explicit PerlinNoise(unsigned int seed = 0)
@@ -64,13 +59,6 @@ explicit PerlinNoise(unsigned int seed = 0)
 ## GenerateNoise
 
 The `GenerateNoise(float x, float y)` function calculates the noise value for the given 2D point (x, y). It first computes the integer coordinates of the grid cell containing the point and the fractional offsets within the cell. It then computes the fade curve values for the fractional offsets and selects four gradient vectors from the permutation table based on the grid cell coordinates.
-
-```cpp
-float GenerateNoise(float x, float y)
-{
-    ...
-}
-```
 
 ### Coordinate Wrapping
 
@@ -106,7 +94,7 @@ bb = p[p[xi + 1] + yi + 1];
 
 ### Linear Interpolation and Final Noise Value
 
-The final noise value iscomputed using linear interpolation between the gradient vectors:
+The final noise value is computed using linear interpolation between the gradient vectors:
 
 ```cpp
 float x1, x2, y1;
@@ -147,7 +135,8 @@ float lerp(float a, float b, float t)
 
 ### Gradient Vector
 
-The `grad(int hash, float x, float y)` function returns a random gradient vector based on a hash value. It calculates the gradient vector using bitwise operations to increase computational efficiency:
+The `grad(int hash, float x, float y)` function returns a random gradient vector based on a hash value. 
+It calculates the gradient vector using bitwise operations to increase computational efficiency:
 
 ```cpp
 float grad(int hash, float x, float y)
@@ -178,7 +167,8 @@ int main()
 }
 ```
 
-This will output a noise value for the given coordinates (0.5, 0.8). By using the Perlin Noise Generator, you can generate organic-looking patterns for various applications, such as terrain and texture generation.
+This will output a noise value for the given coordinates (0.5, 0.8). 
+By using the Perlin Noise Generator, organic-looking patterns can be generated.
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
