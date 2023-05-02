@@ -1,5 +1,3 @@
-# Finite State Machine (FSM)
-
 ## Overview
 
 The Finite State Machine (FSM) manages the flow between different game states: Main Menu, Level Select, Game Play, and Game Over. 
