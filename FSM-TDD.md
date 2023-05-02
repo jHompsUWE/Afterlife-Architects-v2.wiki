@@ -1,5 +1,3 @@
-### Finite State Machine
-
 # Finite State Machine (FSM)
 
 ## Overview
