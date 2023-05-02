@@ -23,3 +23,8 @@ StructureData* structureData = new StructureData(gameDevice, structureDimensions
 // A new bank structure
 StructureSprite* bank = new StructureSprite(structureData);
 ```
+
+[<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
+
+***
+Worked on by Elvin Nicholson
