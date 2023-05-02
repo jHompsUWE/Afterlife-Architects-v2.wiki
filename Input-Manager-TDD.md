@@ -1,6 +1,6 @@
-# Input Manager
+# Overview
 
-The Input Manager is responsible for handling input from various devices such as the keyboard, mouse, and gamepad. This module takes care of processing the input states, mapping the inputs to appropriate actions, and generating events based on the input.
+The Input Manager is responsible for handling input from various devices such as the keyboard, mouse, and gamepad. This class takes care of processing the input states, mapping the inputs to appropriate actions, and generating events based on the input.
 
 ## Table of Contents
 
@@ -11,7 +11,10 @@ The Input Manager is responsible for handling input from various devices such as
 
 ## Controller Support
 
-The Input Manager supports gamepad input through the `PollGamepad()` function. It checks if the gamepad is connected and maps the gamepad's inputs to the appropriate actions. It also applies a dead zone to the thumbsticks and triggers to prevent unintended actions. The system automatically switches between mouse and gamepad input depending on the last input device used.
+The Input Manager supports gamepad input through the `PollGamepad()` function, which uses Xinput to interface with controllers. 
+It checks if the gamepad is connected and maps the gamepad's inputs to the appropriate actions. 
+It also applies a dead zone to the thumbsticks and triggers to prevent unintended actions. 
+The system automatically switches between mouse and gamepad input depending on the last input device used.
 
 ### Dead Zone
 
@@ -179,15 +182,6 @@ void InputManager::UpdateCursorPos()
 }
 ```
 
-Finally, the `InputManager` class provides functions to query the state of input events. These functions can be called from the game logic to perform actions based on the player's input. For example, the following function checks if an action is being performed:
-
-```cpp
-bool InputManager::IsActionInProgress(Cursor::Action action) const
-{
-    return current_events.find(action) != current_events.end();
-}
-```
-
 Another function returns the change in cursor position since the last frame:
 
 ```cpp
@@ -197,7 +191,7 @@ Vector2 InputManager::GetCursorDelta() const
 }
 ```
 
-By implementing these functions, the `InputManager` class serves as an abstraction layer for handling user inputs, making it easier for other game components to interact with the player's input without needing to manage the low-level details of device-specific input handling.
+The `InputManager` class serves as an abstraction layer for handling user inputs, making it easier for other game components to interact with the player's input without needing to manage the low-level details of device-specific input handling.
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
