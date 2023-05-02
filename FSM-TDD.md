@@ -18,11 +18,11 @@ The FSM is responsible for updating, rendering, and handling events for the curr
 
 ## Event Receiver
 
-The `EventReceiver` is an observer design pattern for classes that subscribes to the Event Manager to receive events. The FSM inherits and acts as a Event Receiver to dispatch the received Events to the active Game State:
+The `EventReceiver` is an observer design pattern for classes that subscribes to the Event Manager to receive events. The FSM inherits and acts as a Event Receiver to dispatch the received Events to the active Game State.
 
 ## State Template
 
-The `StateTemplate` is an interface that all game states inherit from. It contains the following pure virtual functions:
+The `StateTemplate` is an interface that all game states inherit from. It contains the following pure virtual functions.
 
 ### init
 
