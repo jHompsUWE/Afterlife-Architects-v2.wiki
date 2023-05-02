@@ -172,6 +172,7 @@ The `RemoveEventReceiver()` method is a static function that unsubscribes an eve
 ```cpp
 template <typename... Payload>
 void EventManager::RemoveEventReceiver(EventReceiver RemoveEventReceiver():
+```
 
 The `RemoveEventReceiver()` function is used to unsubscribe a receiver object from listening to specific event types. It takes a pointer to the `EventReceiver` object and a list of event types as template arguments. This function is static, allowing you to call it without needing an instance of `EventManager`.
 
