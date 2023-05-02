@@ -225,9 +225,44 @@ Depending on the type of the current argument, it handles the data insertion dif
 
 1. For char arrays (strings), it checks the maximum allowed string size and copies the string to the event object, truncating any part that does not fit. It then increases the `byte_offset` by the size of the char array declaration.
 
+```cpp
+//Checks for maximum allowed string size
+const size_t size = sizeof(Event::SoundEventStart::filename);
+/Copies the string over to the event but cuts the part that does not fit
+strncpy_s(*(char(*)[sizeof(T)])((char*)&event + byte_offset), arg, size - 1);
+//Increases the byte offset by the size of the char array declaration
+byte_offset += size;
+```
+
 2. For other data types, it casts the memory location offset by the `byte_offset` as a pointer of the type to be inserted and moves the data inside. If the size of the data type is less than 4 bytes, it offsets the `byte_offset` by 4 bytes (a memory cell size) to prevent memory shifting and undefined behavior. Otherwise, it offsets the `byte_offset` by the size of the data type.
 
+```cpp
+//If not a char array, cast the memory location offset by the byte_offset
+//as a pointer of the type to be inserted, then move data inside
+*(T*)((char*)&event + byte_offset) = arg;
+
+if constexpr (sizeof(T) < static_cast<size_t>(4))
+{
+	//A boolean is a single byte, to prevent memory shifting and undefined
+	//behaviour, offsets the byte offset by 4 byes, a memory cell size
+	byte_offset += static_cast<size_t>(4);
+}
+else
+{
+	//Offsets the offset by the type size
+	byte_offset += sizeof(arg);
+}
+```
+
 Finally, if there are more data arguments to process, it calls itself recursively with the remaining data arguments.
+
+```cpp
+//Keep recurring until all the value in the data package are used
+if constexpr (sizeof...(args) > 0)
+{
+	SetEventDataIterative(event, byte_offset, args...);
+}
+```
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 
