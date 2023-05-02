@@ -31,6 +31,7 @@ This is a list of all pages demonstrating the technical design documentation of 
 - [Input Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Input-Manager-TDD)
 - [Heirarchy Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Heirarchy-Manager-TDD)
 - [A* PathFinding](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/AStar-Pathfinding-TDD)
+- [Perlin Noise Generator](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Perlin-Noise-TDD)
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation-TDD)
 
 ## GDD
