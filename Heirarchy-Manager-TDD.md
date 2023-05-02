@@ -1,41 +1,14 @@
-# Hierarchy Manager of UI Windows
+# Hierarchy Manager
 
-The Hierarchy Manager is a class responsible for managing the windows added to the hierarchy in a user interface system. It takes care of window rendering, updating, ordering, and resizing. The class provides an interface for adding or removing windows from the hierarchy, moving windows to the front or back, and handling events related to window management.
+The Hierarchy Manager is a class responsible for managing the windows added to the hierarchy. It takes care of window rendering, updating, ordering, and resizing. The class provides an interface for adding or removing windows from the hierarchy, moving windows to the front or back, and handling events related to window management.
 
 ## Class Overview
 
-### HierarchyManager
-
 The main class in this system is the `HierarchyManager` class, which inherits from the `AL::EventReceiver` class. It has several public methods for managing the windows and handling events.
-
-```cpp
-class HierarchyManager : public AL::EventReceiver
-{
-public:
-    HierarchyManager();
-    ~HierarchyManager() override;
-
-    void Update(GameData* game_data, Vector2& mouse_position) const;
-    void Render(DrawData2D* draw_data) const;
-    void AddToHierarchy(UIWindow* window);
-    void RemoveFromHierarchy(UIWindow* window);
-    void OpenCloseWindow(UIWindow* window);
-    void MoveInFront(UIWindow* window);
-    void MoveAllToFront() const;
-    void MoveToFrontIfInside();
-    void ResizeAll() const;
-
-    bool ReceiveEvents(const AL::Event& al_event) override;
-
-private:
-    std::vector<UIWindow*> windows {};
-    Vector2 mouse_pos {0, 0};
-};
-```
 
 ### Constructor and Destructor
 
-The `HierarchyManager` constructor adds the current object as an event receiver for cursor interaction events. The destructor removes the event receiver.
+The `HierarchyManager` constructor subscribes the Hierarchy Manager to the Event Manager. The destructor Unsubscribes it.
 
 ```cpp
 HierarchyManager::HierarchyManager()
@@ -52,6 +25,7 @@ HierarchyManager::~HierarchyManager()
 ### Update and Render
 
 The `Update` and `Render` methods are responsible for updating and rendering all the windows in the hierarchy.
+The order of the windows in the vector will determine which windows will render on top, alongside other systems.
 
 ```cpp
 void HierarchyManager::Update(GameData* game_data, Vector2& mouse_position) const
@@ -131,7 +105,7 @@ void HierarchyManager::MoveAllToFront() const
 
 ### MoveToFrontIfInside
 
-This method checks each window in the hierarchy to see if the cursor is inside them. If so, it moves the window to the front, updating the hierarchy.
+This method checks each window in the hierarchy to see if the cursor is inside them. If so, it moves the window to the front, updating the hierarchy when clicked.
 
 ```cpp
 void HierarchyManager::MoveToFrontIfInside()
@@ -174,42 +148,6 @@ bool HierarchyManager::ReceiveEvents(const AL::Event& al_event)
     return false;
 }
 ```
-
-## Example Usage
-
-To use the `HierarchyManager` class, create an instance and add the `UIWindow` objects to the hierarchy. Then, call the `Update`, `Render`, and `ReceiveEvents` methods as needed.
-
-```cpp
-#include "HierarchyManager.h"
-#include "MyWindow.h"
-
-int main()
-{
-    HierarchyManager manager;
-    MyWindow window1, window2;
-
-    manager.AddToHierarchy(&window1);
-    manager.AddToHierarchy(&window2);
-
-    while (true) // Main loop
-    {
-        Vector2 mouse_position; // Get mouse position from input system
-        GameData game_data; // Get game data from game state
-        DrawData2D draw_data; // Prepare draw data for rendering
-
-        manager.Update(&game_data, mouse_position);
-        manager.Render(&draw_data);
-
-        AL::Event al_event; // Get event from input system
-        manager.ReceiveEvents(al_event);
-    }
-
-    return 0;
-}
-```
-
-This example demonstrates how to create a simple application with two windows managed by the `HierarchyManager` class. The windows are added to the hierarchy, and the main loop updates, renders, and processes events for the windows.
-
 
 [<== Back to Wiki Home](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki)
 ***
