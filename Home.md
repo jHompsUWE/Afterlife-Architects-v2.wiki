@@ -17,14 +17,19 @@ This is a list of all pages demonstrating the technical design documentation of 
 - [Audio System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Audio-System-TDD)
 - [Building System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Building-System-TDD)
 - [Camera](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Camera-TDD)
-- [Data Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Data-Manager-TDD)
 - [Economy](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Economy-TDD)
-- [Event Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Event-Manager-TDD)
-- [FSM](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/FSM-TDD)
 - [Population Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Population-Manager-TDD)
 - [Reincarnation System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Reincarnation-System-TDD)
 - [User Interface](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/User-Interface-TDD)
 - [Vibes System](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Vibes-System-TDD)
+
+##Here temporarely for simon's ease of use
+- [FSM](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/FSM-TDD)
+- [Data Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Data-Manager-TDD)
+- [Event Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Event-Manager-TDD)
+- [Input Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Input-Manager-TDD)
+- [Heirarchy Manager](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/Heirarchy-Manager-TDD)
+- [A* PathFinding](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/AStar-Pathfinding-TDD)
 - [World Generation](https://github.com/jHompsUWE/Afterlife-Architects-v2/wiki/World-Generation-TDD)
 
 ## GDD
