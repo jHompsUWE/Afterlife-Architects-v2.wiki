@@ -1,6 +1,6 @@
-# A* Pathfinding Algorithm
+# Overview
 
-This wiki documentation is written for an A* Pathfinding algorithm in C++. The A* algorithm is a widely-used pathfinding and graph traversal algorithm that can find the shortest path between two points on a grid while avoiding obstacles. This particular implementation allows traversing in 4 directions (up, down, left, right) but can be expanded to 8 directions by including diagonal movements.
+The A* algorithm is a widely-used pathfinding and graph traversal algorithm that can find the shortest path between two points on a grid while avoiding obstacles. This particular implementation allows traversing in 4 directions (up, down, left, right) but can be expanded to 8 directions by including diagonal movements.
 
 ## Overview
 
@@ -46,17 +46,9 @@ The `ConstructNodeSheet` method initializes the node sheet based on the provided
 
 The `resolvePath` method finds the shortest path between the specified start and end points. It first resets all the tile nodes for a new pathfinding run, and then iteratively visits the tiles with the lowest global goal, updating their local and global goals and marking them as visited. The method returns a pointer to the vector containing the path if a path is found or nullptr if no path can be found.
 
-### findDistance Method
-
-The `findDistance` method calculates the distance between two tiles using the Pythagorean theorem. This distance is used as the heuristic for the A* algorithm.
-
-## AStarPathfinding.cpp
-
-The source file `AStarPathfinding.cpp`AStarPathfinding.cpp` contains the implementation of the `AStarPathfinding` class methods described above.
-
 ### ConstructNodeSheet Method Implementation
 
-The `ConstructNodeSheet` method begins by initializing the `map_x` and `map_y` variables based on the size of the cost map. It then iterates through the cost map, creating `TileNode` instances and setting their `is_obstacle` property based on the cost value. The method proceeds to assign neighbors for each tile, taking care not to go out of the grid boundaries. For diagonal movement, the `tile_neighbours` array would need to be resized to 8 and additional neighbor assignments should be added.
+The `ConstructNodeSheet` method begins by initializing the `map_x` and `map_y` variables based on the size of the cost map. It then iterates through the cost map, creating `TileNode` instances and setting their `is_obstacle` property based on the cost value. The method proceeds to assign neighbors for each tile, taking care not to go out of the grid boundaries. For diagonal movement, the `tile_neighbours` array would need to be resized to 8 and additional neighbor assignments could be added.
 
 ### resolvePath Method Implementation
 
