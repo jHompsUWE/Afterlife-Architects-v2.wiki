@@ -120,6 +120,33 @@ void InputManager::PollGamepad(GamePad::State gamepad)
 }
 ```
 
+The `UpdateCursorPos` function is responsible for updating the cursor position based on the input device (mouse or gamepad) that was last used. If the mouse position changes, the function sets the `controller_active` flag to `false`, indicating that the mouse is the active input device. If the gamepad thumbstick is moved, the function sets the `controller_active` flag to `true`, indicating that the gamepad is the active input device. The cursor position is then updated accordingly:
+
+```cpp
+void InputManager::UpdateCursorPos()
+{
+    // Save the previous cursor position
+    prev_cursor_pos = cursor_pos;
+
+    // Update the cursor position based on the active input device
+    if (controller_active)
+    {
+        // Update the cursor position based on gamepad thumbstick input
+        cursor_pos.x += thumbsticks.x * speed;
+        cursor_pos.y += thumbsticks.y * speed;
+    }
+    else
+    {
+        // Update the cursor position based on mouse input
+        cursor_pos = mouse_pos;
+    }
+
+    // Clamp the cursor position to stay within the screen bounds
+    cursor_pos.x = std::clamp(cursor_pos.x, 0.0f, static_cast<float>(screen_width));
+    cursor_pos.y = std::clamp(cursor_pos.y, 0.0f, static_cast<float>(screen_height));
+}
+```
+
 ## Changes for the _ARCADE Build
 
 In the `_ARCADE` build, some key bindings are adjusted to accommodate the arcade machine's controls. For example, the cursor movement is mapped to the arrow keys, and the camera movement is mapped to different keys:
@@ -154,42 +181,6 @@ In the `_ARCADE` build, some key bindings are adjusted to accommodate the arcade
     MapEntryToEvent(keyboard.A, Input::camera_left, true);
     MapEntryToEvent(keyboard.D, Input::camera_right, true);
 #endif
-```
-
-The `UpdateCursorPos` function is responsible for updating the cursor position based on the input device (mouse or gamepad) that was last used. If the mouse position changes, the function sets the `controller_active` flag to `false`, indicating that the mouse is the active input device. If the gamepad thumbstick is moved, the function sets the `controller_active` flag to `true`, indicating that the gamepad is the active input device. The cursor position is then updated accordingly:
-
-```cpp
-void InputManager::UpdateCursorPos()
-{
-    // Save the previous cursor position
-    prev_cursor_pos = cursor_pos;
-
-    // Update the cursor position based on the active input device
-    if (controller_active)
-    {
-        // Update the cursor position based on gamepad thumbstick input
-        cursor_pos.x += thumbsticks.x * speed;
-        cursor_pos.y += thumbsticks.y * speed;
-    }
-    else
-    {
-        // Update the cursor position based on mouse input
-        cursor_pos = mouse_pos;
-    }
-
-    // Clamp the cursor position to stay within the screen bounds
-    cursor_pos.x = std::clamp(cursor_pos.x, 0.0f, static_cast<float>(screen_width));
-    cursor_pos.y = std::clamp(cursor_pos.y, 0.0f, static_cast<float>(screen_height));
-}
-```
-
-Another function returns the change in cursor position since the last frame:
-
-```cpp
-Vector2 InputManager::GetCursorDelta() const
-{
-    return cursor_pos - prev_cursor_pos;
-}
 ```
 
 The `InputManager` class serves as an abstraction layer for handling user inputs, making it easier for other game components to interact with the player's input without needing to manage the low-level details of device-specific input handling.
