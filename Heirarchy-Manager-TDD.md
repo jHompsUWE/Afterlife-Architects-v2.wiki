@@ -1,4 +1,4 @@
-# Hierarchy Manager
+# Overview
 
 The Hierarchy Manager is a class responsible for managing the windows added to the hierarchy. It takes care of window rendering, updating, ordering, and resizing. The class provides an interface for adding or removing windows from the hierarchy, moving windows to the front or back, and handling events related to window management.
 
