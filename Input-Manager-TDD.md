@@ -7,7 +7,6 @@ The Input Manager is responsible for handling input from various devices such as
 1. [Controller Support](#controller-support)
 2. [Binding Inputs to Actions](#binding-inputs-to-actions)
 3. [Changes for the _ARCADE Build](#changes-for-the-_arcade-build)
-4. [Code Examples](#code-examples)
 
 ## Controller Support
 
@@ -120,6 +119,8 @@ void InputManager::PollGamepad(GamePad::State gamepad)
     MapEntryToEvent(gamepad.IsRightShoulderPressed(), Cursor::Action::scroll_up);
 }
 ```
+
+## Changes for the _ARCADE Build
 
 In the `_ARCADE` build, some key bindings are adjusted to accommodate the arcade machine's controls. For example, the cursor movement is mapped to the arrow keys, and the camera movement is mapped to different keys:
 
