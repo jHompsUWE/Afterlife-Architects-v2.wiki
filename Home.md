@@ -53,7 +53,7 @@ This is a list of all pages demonstrating the game design documentation of our p
 **Simone Farinelli:**
 - FSM
 - DataManager
-- UI - (Resizing, Heirarchy)
+- UI - (Resizing, Hierarchy)
 - PathFinding
 - Event Manager 
 - World Generation
